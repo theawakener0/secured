@@ -1,0 +1,744 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SURVEY_URL } from '../config';
+
+const base = import.meta.env.BASE_URL;
+---
+
+<BaseLayout title="Secured">
+  <!-- ======================= ENTRY ======================= -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-copy reveal">
+      <p class="kicker">An exhibition in four rooms</p>
+      <h1 id="hero-title">Secured<span class="period">.</span></h1>
+      <p class="hero-lede">
+        One message, one sculpture. Type a sentence, then follow it as it
+        crosses a network — through a channel, a handshake, an identity,
+        and a transformation.
+      </p>
+
+      <form class="msg-form" id="msg-form">
+        <label for="msg-input">Write one sentence. It will travel through this exhibition.</label>
+        <div class="msg-row">
+          <input
+            id="msg-input"
+            type="text"
+            maxlength="160"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="Meet me by the north door at noon."
+          />
+          <a class="begin-link" href="#channel">Begin&nbsp;↓</a>
+        </div>
+        <p class="msg-hint mono">Stored only in this browser tab. It never leaves your device — which is rather the point.</p>
+      </form>
+
+      <p class="sentence-now mono" aria-live="polite">
+        Now travelling: <span data-message>Meet me by the north door at noon.</span>
+      </p>
+    </div>
+
+    <div class="hero-stage stage" aria-hidden="true">
+      <svg class="poster" viewBox="0 0 800 520" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 180 C 200 120, 320 240, 520 170 S 760 130, 800 160" fill="none" stroke="#55565e" stroke-width="1"/>
+        <path d="M0 260 C 220 200, 360 320, 560 240 S 760 210, 800 240" fill="none" stroke="#851b32" stroke-width="1.2"/>
+        <path d="M0 340 C 200 290, 340 390, 540 310 S 760 280, 800 310" fill="none" stroke="#55565e" stroke-width="1"/>
+      </svg>
+      <canvas data-filaments data-density="30" data-speed="0.06" data-crimson-ratio="0.22"></canvas>
+      <p class="stage-caption mono">Fig. 0 — The filaments. Touch them. Click, and send a pulse.</p>
+    </div>
+    <p class="vertical-label hero-vertical" aria-hidden="true">HTTPS · TLS 1.3 · one message</p>
+  </section>
+
+  <!-- ======================= 01 CHANNEL ======================= -->
+  <section class="chapter" id="channel" aria-labelledby="channel-title" data-mode="https">
+    <div class="chapter-grid">
+      <div class="reveal">
+        <p class="kicker">01 — Channel</p>
+        <h2 class="chapter-title" id="channel-title">What the <em>wire</em> can see.</h2>
+        <p class="lede">
+          Before anything is protected, there is a journey. HTTP sends your
+          sentence exactly as written. HTTPS wraps the same journey in TLS —
+          the words are sealed, but the journey itself still shows.
+        </p>
+        <div class="body-copy">
+          <p id="ch-mode-note">
+            HTTPS wraps the same conversation in TLS. The words become unreadable
+            in transit — but the fact, size and timing of the journey remain.
+          </p>
+          <p>
+            An observer on the path can still see the destination’s IP address —
+            packets must be addressed to arrive — and can measure <strong>when</strong> messages are sent and <strong>how large</strong> they are. Record
+            lengths leak through TLS; senders may pad, but padding is optional.
+            And when a client begins, it often names the server it wants in the
+            opening ClientHello (SNI), in the clear.
+          </p>
+        </div>
+        <p class="ref-line">
+          RFC 8446 §1 (confidentiality; length not hidden) · §1.2, §5.1–5.2
+          (what is encrypted) · App. E.3 (traffic analysis by length &amp; timing)
+        </p>
+      </div>
+
+      <div class="reveal">
+        <div class="seg-toggle" role="group" aria-label="Choose HTTP or HTTPS">
+          <button type="button" id="ch-http" aria-pressed="false">HTTP</button>
+          <button type="button" id="ch-https" aria-pressed="true">HTTPS</button>
+        </div>
+
+        <div class="stage channel-stage" aria-hidden="true">
+          <svg class="poster" viewBox="0 0 800 340" preserveAspectRatio="none">
+            <path d="M0 120 C 240 70, 420 190, 800 110" fill="none" stroke="#55565e"/>
+            <path d="M0 220 C 260 170, 440 280, 800 200" fill="none" stroke="#851b32"/>
+          </svg>
+          <canvas id="channel-canvas" data-filaments data-density="22" data-speed="0.055" data-crimson-ratio="0.3"></canvas>
+        </div>
+
+        <p class="packet-label mono" id="ch-packet-label">On the wire — envelope visible, letter sealed</p>
+        <pre class="packet mono" id="ch-packet" aria-live="polite">▮▮▮ ▮▮▮▮▮▮▮ ▮▮▮▮▮▮ ▮▮▮▮▮▮▮▮ ▮▮▮.
+(payload protected by TLS record keys)</pre>
+
+        <div class="see-lists">
+          <div id="ch-see-http">
+            <h3 class="see-title">Over HTTP, an observer can read</h3>
+            <ul class="see-list mono">
+              <li>your sentence, path &amp; headers</li>
+              <li>anyone can alter it in transit</li>
+              <li>destination, timing, size</li>
+            </ul>
+          </div>
+          <div id="ch-see-https" class="is-dimmed">
+            <h3 class="see-title">Over HTTPS, an observer can still see</h3>
+            <ul class="see-list mono">
+              <li><s>your sentence, path &amp; headers</s> — sealed by TLS</li>
+              <li>destination IP address</li>
+              <li>timing &amp; record sizes (length leaks)</li>
+              <li>often: the server name (SNI) at the start</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= 02 HANDSHAKE ======================= -->
+  <section class="chapter handshake" id="handshake" aria-labelledby="handshake-title">
+    <div class="chapter-grid hs-grid">
+      <div class="hs-panel reveal" id="hs-panel">
+        <p class="kicker">02 — Handshake</p>
+        <h2 class="chapter-title" id="handshake-title">Two strangers agree, <em>in public</em>, on a secret.</h2>
+
+        <p class="hs-step-meta mono">
+          <span id="hs-step-index">00 / 08</span>
+          <span class="hs-meta-dot" aria-hidden="true">·</span>
+          <span id="hs-step-name">Before it begins</span>
+        </p>
+        <p class="hs-direction mono" id="hs-direction">No message has been sent yet</p>
+        <p class="hs-encryption mono" id="hs-encryption" data-state="none">Two strangers, one open channel</p>
+
+        <h3 class="hs-step-title" id="hs-step-title">Two strangers, in public.</h3>
+        <p class="hs-step-body" id="hs-step-body"></p>
+
+        <p class="wire-heading mono">On the wire</p>
+        <ul class="wire mono" id="hs-wire"></ul>
+        <p class="ref-line"><span id="hs-rfc"></span> · full sequence: RFC 8446 §2, Fig. 1</p>
+
+        <div class="controls hs-controls" role="group" aria-label="Handshake controls">
+          <button type="button" class="text-btn" id="hs-prev" disabled>← Prev</button>
+          <button type="button" class="text-btn" id="hs-play" aria-pressed="false">Play</button>
+          <button type="button" class="text-btn" id="hs-next">Next →</button>
+          <label class="scrub-label" for="hs-scrub">Scrub
+            <input type="range" id="hs-scrub" min="0" max="8" step="1" value="0" aria-label="Handshake step" />
+          </label>
+        </div>
+        <div class="hs-step-buttons" role="group" aria-label="Jump to handshake step">
+          <button type="button" data-hs-step-btn>Before</button>
+          <button type="button" data-hs-step-btn>ClientHello</button>
+          <button type="button" data-hs-step-btn>ServerHello</button>
+          <button type="button" data-hs-step-btn>EncryptedExt.</button>
+          <button type="button" data-hs-step-btn>Certificate</button>
+          <button type="button" data-hs-step-btn>Cert. Verify</button>
+          <button type="button" data-hs-step-btn>Finished ↓</button>
+          <button type="button" data-hs-step-btn>Finished ↑</button>
+          <button type="button" data-hs-step-btn>App data *</button>
+        </div>
+        <p class="hs-announce sr-only" id="hs-announce" role="status" aria-live="polite"></p>
+      </div>
+
+      <div class="hs-stage-col reveal">
+        <!-- The two forms + travelling packet -->
+        <div class="hs-stage-wrap">
+          <div class="hs-forms">
+            <div class="hs-form" id="hs-client-form">
+              <p class="hs-form-role mono">The initiator</p>
+              <p class="hs-form-name">Client</p>
+              <p class="hs-form-detail mono">browser / app<br />holds the trust store</p>
+            </div>
+            <div class="hs-form hs-form-right" id="hs-server-form">
+              <p class="hs-form-role mono">The endpoint</p>
+              <p class="hs-form-name">Server</p>
+              <p class="hs-form-detail mono">museum.example<br />holds the private key</p>
+            </div>
+          </div>
+
+          <svg class="hs-packet-svg" id="hs-stage-svg" viewBox="0 0 800 210" role="img" aria-label="Animation of handshake messages travelling between client and server">
+            <line x1="60" y1="104" x2="740" y2="104" class="hs-lane-line" />
+            <line x1="150" y1="84" x2="150" y2="124" class="hs-lane-line" />
+            <line x1="650" y1="84" x2="650" y2="124" class="hs-lane-line" />
+            <text x="400" y="52" text-anchor="middle" class="hs-packet-label" id="hs-packet-label"></text>
+            <g id="hs-packet" opacity="0">
+              <circle r="17" class="hs-packet-halo" />
+              <circle r="8" class="hs-packet-core" />
+            </g>
+            <g id="hs-packet-2" opacity="0">
+              <circle r="17" class="hs-packet-halo" />
+              <circle r="8" class="hs-packet-core" />
+            </g>
+            <text x="150" y="170" text-anchor="middle" class="hs-packet-foot mono">key share + hello</text>
+            <text x="650" y="170" text-anchor="middle" class="hs-packet-foot mono">key share + proof</text>
+          </svg>
+        </div>
+
+        <!-- Protocol diagram -->
+        <p class="diagram-heading mono">Figure 1 — Message flow for the full TLS 1.3 handshake <span>(after RFC 8446 §2)</span></p>
+        <svg class="hs-diagram" viewBox="0 0 800 540" role="img" aria-label="TLS 1.3 handshake sequence diagram: ClientHello, ServerHello, then encrypted EncryptedExtensions, Certificate, CertificateVerify and Finished from the server, then the client Finished, then application data.">
+          <defs>
+            <marker id="hs-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+              <path d="M0 0 L10 5 L0 10 z" class="hs-arrowhead" />
+            </marker>
+            <marker id="hs-arrow-active" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+              <path d="M0 0 L10 5 L0 10 z" class="hs-arrowhead-active" />
+            </marker>
+          </defs>
+
+          <!-- lanes -->
+          <text x="260" y="30" text-anchor="middle" class="hs-lane-name">Client</text>
+          <text x="590" y="30" text-anchor="middle" class="hs-lane-name">Server</text>
+          <line x1="260" y1="44" x2="260" y2="500" class="hs-lane-line" />
+          <line x1="590" y1="44" x2="590" y2="500" class="hs-lane-line" />
+
+          <!-- phases -->
+          <g class="hs-phase" data-range="1-2">
+            <line x1="118" y1="78" x2="118" y2="138" class="hs-phase-line" />
+            <text x="110" y="70" text-anchor="end" class="hs-phase-text mono">Key Exchange</text>
+          </g>
+          <g class="hs-phase" data-range="3-3">
+            <line x1="118" y1="158" x2="118" y2="188" class="hs-phase-line" />
+            <text x="110" y="150" text-anchor="end" class="hs-phase-text mono">Server Params</text>
+          </g>
+          <g class="hs-phase" data-range="4-7">
+            <line x1="118" y1="208" x2="118" y2="398" class="hs-phase-line" />
+            <text x="110" y="200" text-anchor="end" class="hs-phase-text mono">Authentication</text>
+          </g>
+
+          <!-- rows: step numbers in data-step match STEPS indices -->
+          <g class="hs-msg" data-step="1">
+            <text x="246" y="102" text-anchor="end" class="hs-msg-name mono">ClientHello</text>
+            <line x1="264" y1="96" x2="582" y2="96" class="hs-msg-arrow hs-plain" marker-end="url(#hs-arrow)" />
+            <text x="604" y="92" class="hs-msg-note mono">plaintext</text>
+          </g>
+          <g class="hs-msg" data-step="2">
+            <text x="604" y="142" class="hs-msg-name mono">ServerHello</text>
+            <line x1="586" y1="136" x2="258" y2="136" class="hs-msg-arrow hs-plain" marker-end="url(#hs-arrow)" />
+            <text x="246" y="132" text-anchor="end" class="hs-msg-note mono">plaintext</text>
+          </g>
+          <g class="hs-msg" data-step="3">
+            <text x="604" y="182" class="hs-msg-name mono">&#123;EncryptedExtensions&#125;</text>
+            <line x1="586" y1="176" x2="258" y2="176" class="hs-msg-arrow hs-encrypted" marker-end="url(#hs-arrow)" />
+            <text x="246" y="172" text-anchor="end" class="hs-msg-note mono">encrypted</text>
+          </g>
+          <g class="hs-msg" data-step="4">
+            <text x="604" y="232" class="hs-msg-name mono">&#123;Certificate&#125;</text>
+            <line x1="586" y1="226" x2="258" y2="226" class="hs-msg-arrow hs-encrypted" marker-end="url(#hs-arrow)" />
+            <text x="246" y="222" text-anchor="end" class="hs-msg-note mono">encrypted</text>
+          </g>
+          <g class="hs-msg" data-step="5">
+            <text x="604" y="282" class="hs-msg-name mono">&#123;CertificateVerify&#125;</text>
+            <line x1="586" y1="276" x2="258" y2="276" class="hs-msg-arrow hs-encrypted" marker-end="url(#hs-arrow)" />
+            <text x="246" y="272" text-anchor="end" class="hs-msg-note mono">encrypted</text>
+          </g>
+          <g class="hs-msg" data-step="6">
+            <text x="604" y="332" class="hs-msg-name mono">&#123;Finished&#125;</text>
+            <line x1="586" y1="326" x2="258" y2="326" class="hs-msg-arrow hs-encrypted" marker-end="url(#hs-arrow)" />
+            <text x="246" y="322" text-anchor="end" class="hs-msg-note mono">encrypted</text>
+          </g>
+          <g class="hs-msg" data-step="7">
+            <text x="246" y="382" text-anchor="end" class="hs-msg-name mono">&#123;Finished&#125;</text>
+            <line x1="264" y1="376" x2="582" y2="376" class="hs-msg-arrow hs-encrypted" marker-end="url(#hs-arrow)" />
+            <text x="604" y="372" class="hs-msg-note mono">encrypted</text>
+          </g>
+          <g class="hs-msg" data-step="8">
+            <text x="150" y="442" text-anchor="middle" class="hs-msg-name mono">[ Application Data ]</text>
+            <line x1="264" y1="436" x2="582" y2="436" class="hs-msg-arrow hs-app" marker-end="url(#hs-arrow)" />
+            <line x1="586" y1="456" x2="258" y2="456" class="hs-msg-arrow hs-app" marker-end="url(#hs-arrow)" />
+            <text x="400" y="480" text-anchor="middle" class="hs-msg-note mono">* epilogue — after the handshake</text>
+          </g>
+
+          <text x="260" y="522" text-anchor="middle" class="hs-lane-name mono">client</text>
+          <text x="590" y="522" text-anchor="middle" class="hs-lane-name mono">server</text>
+        </svg>
+
+        <div class="hs-footnotes body-copy">
+          <p>
+            <span class="mono">*</span> SNI is shown as it behaves in classic TLS 1.3 deployments: often readable at
+            the start. Encrypted Client Hello is a separate mechanism outside RFC 8446, so this exhibition says
+            “often”, not “always”.
+          </p>
+          <p>
+            <span class="mono">How the secret is born:</span> the two ephemeral shares are combined and run through
+            HKDF (RFC 8446 §7.1) to derive separate handshake and application traffic secrets for each direction.
+            An observer who saw both shares cannot recompute it. Optional paths — pre-shared keys, 0-RTT early data,
+            HelloRetryRequest — are deliberately left outside this room.
+          </p>
+          <p>
+            <span class="mono">In your textbook:</span> §2-1 teaches a three-stage shorthand — server sends its
+            certificate, browser sends a common key encrypted to the server’s public key, then data flows.
+            Its own note (p. 34) adds that current TLS uses Diffie–Hellman agreement instead — that agreement
+            is the flow drawn above. Details and page references: <a href={`${base}references/`}>References</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= 03 IDENTITY ======================= -->
+  <section class="chapter" id="identity" aria-labelledby="identity-title">
+    <div class="chapter-grid">
+      <div class="reveal">
+        <p class="kicker">03 — Identity</p>
+        <h2 class="chapter-title" id="identity-title">Who signed <em>whom</em>?</h2>
+        <p class="lede">
+          A certificate is a signed statement: this public key belongs to
+          this name, attested by an authority that stakes its key on it.
+          Pull the layers apart and follow the signatures upward.
+        </p>
+        <div class="body-copy">
+          <p>
+            Each layer is <strong>signed by the layer above it</strong>. The
+            server certificate is signed by the intermediate; the intermediate
+            by the root. The client checks every signature, the domain name
+            in the certificate, and that today falls inside the validity dates.
+          </p>
+          <p>
+            The root signs itself — and that alone would prove nothing. Trust
+            comes from the copy of the root already stored, out of band, in
+            the client’s trust store. The server need not even send it.
+          </p>
+          <p>
+            And remember the handshake: presenting a certificate proves
+            nothing live. <span class="mono">CertificateVerify</span> — the
+            signature over this very handshake — proves the server actually
+            holds the private key.
+          </p>
+        </div>
+        <p class="ref-line">
+          RFC 8446 §4.4.2–4.4.3 · RFC 5280 §4.1–4.2 (fields, SAN, validity,
+          BasicConstraints) · §6 (path validation to a trust anchor)
+        </p>
+      </div>
+
+      <div class="reveal">
+        <div class="controls id-controls" role="group" aria-label="Certificate layers">
+          <button type="button" class="text-btn is-active" data-id-show="all" aria-pressed="true">All layers</button>
+          <button type="button" class="text-btn" data-id-show="server" aria-pressed="false">Server</button>
+          <button type="button" class="text-btn" data-id-show="intermediate" aria-pressed="false">Intermediate</button>
+          <button type="button" class="text-btn" data-id-show="root" aria-pressed="false">Root</button>
+          <label class="scrub-label" for="id-separation">Pull apart
+            <input type="range" id="id-separation" min="0" max="100" step="1" value="30" aria-label="Certificate layer separation" />
+          </label>
+        </div>
+
+        <div class="cert-stage">
+          <svg class="cert-links" viewBox="0 0 800 780" preserveAspectRatio="none" aria-hidden="true">
+            <path class="cert-link-path" d="M 330 520 C 360 470, 380 430, 400 380" fill="none" stroke="#d33a50" stroke-width="1.4" stroke-dasharray="5 5"/>
+            <path class="cert-link-path" d="M 470 260 C 500 220, 530 180, 560 140" fill="none" stroke="#d33a50" stroke-width="1.4" stroke-dasharray="5 5"/>
+          </svg>
+
+          <article class="cert-layer cert-root" data-cert="root">
+            <p class="cert-kind mono">Root certificate — trust anchor</p>
+            <dl class="cert-fields mono">
+              <div><dt>Subject</dt><dd>Museum Example Root CA</dd></div>
+              <div><dt>Issuer</dt><dd>itself (self-signed)</dd></div>
+              <div><dt>CA</dt><dd>CA:TRUE</dd></div>
+              <div><dt>Trust</dt><dd>pre-stored by client / OS — may be omitted from the chain</dd></div>
+            </dl>
+          </article>
+
+          <article class="cert-layer cert-intermediate" data-cert="intermediate">
+            <p class="cert-kind mono">Intermediate certificate</p>
+            <dl class="cert-fields mono">
+              <div><dt>Subject</dt><dd>Museum Example Intermediate CA</dd></div>
+              <div><dt>Issuer</dt><dd>Museum Example Root CA</dd></div>
+              <div><dt>CA</dt><dd>CA:TRUE (may limit path length)</dd></div>
+              <div><dt>Signature</dt><dd>signed by the root’s key ↓</dd></div>
+            </dl>
+          </article>
+
+          <article class="cert-layer cert-server" data-cert="server">
+            <p class="cert-kind mono">Server (leaf) certificate</p>
+            <dl class="cert-fields mono">
+              <div><dt>Subject</dt><dd>museum.example</dd></div>
+              <div><dt>Issuer</dt><dd>Museum Example Intermediate CA</dd></div>
+              <div><dt>Name (SAN)</dt><dd>DNS: museum.example</dd></div>
+              <div><dt>Validity *</dt><dd>notBefore → notAfter (today must lie between)</dd></div>
+              <div><dt>Signature</dt><dd>signed by the intermediate’s key ↓</dd></div>
+            </dl>
+          </article>
+        </div>
+        <p class="cert-note mono">* Names and dates are illustrative examples for this exhibition, not a real certificate. “↓” reads upward: each signature is made by the authority above it.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= 04 TRANSFORMATION ======================= -->
+  <section class="chapter" id="transformation" aria-labelledby="transformation-title">
+    <div class="chapter-grid">
+      <div class="reveal">
+        <p class="kicker">04 — Transformation</p>
+        <h2 class="chapter-title" id="transformation-title">Readable, then <em>not</em>.</h2>
+        <p class="lede">
+          After the handshake, records are protected with AEAD algorithms:
+          secret keys scramble the data <em>and</em> detect tampering, with a
+          fresh nonce for every record.
+        </p>
+        <div class="disclaimer">
+          <p class="disclaimer-title mono">An artistic analogy — not real encryption</p>
+          <p>
+            This slider is a picture, not protection: it only makes text hard
+            to read. Real TLS 1.3 uses secret keys agreed in a handshake to
+            scramble data and detect tampering — sliding back alone cannot
+            undo that.
+          </p>
+        </div>
+        <p class="ref-line">RFC 8446 §1 · §5.2–5.3 (AEAD, per-record nonce) · §7.1 (traffic keys)</p>
+      </div>
+
+      <div class="reveal">
+        <div class="tr-stage stage">
+          <canvas data-filaments data-density="16" data-speed="0.04" data-crimson-ratio="0.45" data-turbulence="0.4" aria-hidden="true"></canvas>
+        </div>
+        <p class="tr-display" id="tr-display" aria-live="polite">Meet me by the north door at noon.</p>
+        <p class="tr-mono mono" id="tr-mono" aria-hidden="true"></p>
+
+        <label class="tr-slider-label mono" for="tr-slider">
+          <span>Readable</span>
+          <input type="range" id="tr-slider" min="0" max="100" step="1" value="35" aria-label="Transformation amount, from readable to noise" />
+          <span>Apparent noise</span>
+        </label>
+        <p class="tr-state mono" id="tr-state" aria-live="polite">Fading — half-legible</p>
+
+        <div class="body-copy tr-notes">
+          <p>
+            In real TLS, there is no slider back. Without the correct traffic
+            key and nonce, scrambled records stay scrambled — and if even one
+            byte is altered en route, the AEAD check fails and the record is
+            rejected, not quietly unscrambled. <span class="mono">bad_record_mac (§6)</span>
+          </p>
+          <p>
+            What the analogy cannot show: the observer still sees <em>how much</em> was sent, and <em>when</em> — back to Chapter One.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= EXIT ======================= -->
+  <section class="chapter exit" aria-labelledby="exit-title">
+    <div class="exit-grid reveal">
+      <div>
+        <p class="kicker">Exit — through the last room</p>
+        <h2 class="chapter-title" id="exit-title">Your sentence made the <em>whole journey</em>.</h2>
+        <p class="lede">
+          It was named in the open, sealed by a handshake, vouched for by a
+          chain of signatures, and carried as protected records — while its
+          size, timing and destination remained visible all along.
+        </p>
+      </div>
+      <div class="exit-links">
+        <p class="exit-message mono">“<span data-message>Meet me by the north door at noon.</span>”</p>
+        <ul class="exit-nav mono">
+          <li><a href={`${base}check/`}>Knowledge check →</a></li>
+          <li><a href={`${base}journal/`}>Research journal →</a></li>
+          <li><a href={`${base}references/`}>References →</a></li>
+          <li><a href={SURVEY_URL} target="_blank" rel="noopener">Visitor survey ↗</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    import { initFilamentFields } from '../lib/filaments';
+    import { bindMessageEchoes, getMessage, setMessage } from '../lib/message';
+    import { initHandshake } from '../lib/handshake';
+    import { initChannel } from '../lib/channel';
+    import { initIdentity } from '../lib/identity';
+    import { initTransformation } from '../lib/transformation';
+
+    const fields = initFilamentFields();
+    bindMessageEchoes();
+    initHandshake();
+    initChannel(fields);
+    initIdentity();
+    initTransformation();
+
+    const form = document.querySelector<HTMLFormElement>('#msg-form');
+    const input = document.querySelector<HTMLInputElement>('#msg-input');
+    if (input) input.value = getMessage();
+    let debounce = 0;
+    input?.addEventListener('input', () => {
+      window.clearTimeout(debounce);
+      debounce = window.setTimeout(() => setMessage(input.value), 180);
+    });
+    form?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (input) setMessage(input.value);
+      document.querySelector('#channel')?.scrollIntoView({ behavior: 'smooth' });
+    });
+  </script>
+</BaseLayout>
+
+<style>
+  /* ----- hero ----- */
+  .hero {
+    position: relative;
+    min-height: 100svh;
+    display: grid;
+    grid-template-columns: minmax(320px, 520px) 1fr;
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: center;
+    padding: 8.5rem clamp(1rem, 4vw, 3rem) 4rem;
+    max-width: 1560px;
+    margin: 0 auto;
+  }
+  .hero h1 {
+    font-size: clamp(4.2rem, 10vw, 9rem);
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.6rem;
+  }
+  .hero h1 .period { color: var(--signal); }
+  .hero-lede { font-size: 1.35rem; color: #cfc9bd; max-width: 26ch; margin: 0 0 2.6rem; }
+  .hero-stage { height: clamp(340px, 58vh, 560px); }
+  .hero-vertical {
+    position: absolute;
+    right: clamp(0.6rem, 2vw, 1.6rem);
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  .stage-caption {
+    position: absolute;
+    left: 0; top: calc(100% + 0.55rem);
+    font-size: 0.7rem; letter-spacing: 0.1em; color: var(--silver-dim); margin: 0;
+  }
+  .hs-meta-dot { margin: 0 0.5em; color: var(--crimson-deep); }
+  .hs-msg.is-active .hs-msg-arrow { marker-end: url(#hs-arrow-active); }
+  .msg-form label { display: block; font-size: 1.15rem; font-style: italic; margin-bottom: 0.7rem; }
+  .msg-row { display: flex; align-items: baseline; gap: 1.4rem; border-bottom: 1px solid var(--silver-dim); padding-bottom: 0.5rem; }
+  .msg-row input {
+    flex: 1; min-width: 0;
+    background: none; border: 0; color: var(--ink);
+    font-family: var(--serif); font-size: 1.45rem; font-style: italic;
+    padding: 0.2rem 0;
+  }
+  .msg-row input::placeholder { color: var(--silver-dim); }
+  .msg-row input:focus { outline: none; }
+  .msg-row:focus-within { border-bottom-color: var(--signal); }
+  .begin-link {
+    font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--signal); white-space: nowrap;
+  }
+  .begin-link:hover { color: var(--ink); }
+  .msg-hint { font-size: 0.72rem; color: var(--silver-dim); margin-top: 0.7rem; }
+  .sentence-now { font-size: 0.8rem; color: var(--silver); margin-top: 2.2rem; letter-spacing: 0.03em; }
+  .sentence-now span { color: var(--ink); font-style: italic; font-family: var(--serif); font-size: 1rem; }
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; padding-top: 7rem; }
+    .hero-stage { height: 300px; }
+    .hero-vertical { display: none; }
+  }
+
+  /* ----- channel ----- */
+  .channel-stage { height: 300px; margin-top: 1.4rem; }
+  .packet-label { font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--silver); margin: 1.2rem 0 0.5rem; }
+  .packet {
+    background: var(--bg-2);
+    border: 1px solid var(--rule);
+    border-left: 2px solid var(--crimson-deep);
+    padding: 1.1rem 1.3rem;
+    font-size: 0.9rem; line-height: 1.6;
+    white-space: pre-wrap; word-break: break-word;
+    margin: 0 0 2rem; color: var(--ink);
+    min-height: 5.2rem;
+  }
+  .see-lists { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .see-lists > div { transition: opacity 0.5s ease; }
+  .see-lists .is-dimmed { opacity: 0.32; }
+  .see-title { font-size: 1.25rem; font-style: italic; margin-bottom: 0.8rem; }
+  .see-list { list-style: none; margin: 0; padding: 0; font-size: 0.82rem; color: var(--silver); }
+  .see-list li { padding: 0.45rem 0; border-top: 1px solid var(--rule); }
+  @media (max-width: 640px) { .see-lists { grid-template-columns: 1fr; } }
+
+  /* ----- handshake ----- */
+  .hs-grid { grid-template-columns: minmax(300px, 420px) 1fr; }
+  @media (max-width: 900px) { .hs-grid { grid-template-columns: 1fr; } }
+  .hs-panel { position: sticky; top: 6.5rem; }
+  @media (max-width: 900px) { .hs-panel { position: static; } }
+  .hs-panel-in { animation: hsIn 0.55s var(--ease); }
+  @keyframes hsIn { from { opacity: 0.25; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  .hs-step-meta { font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--silver); margin: 0 0 0.4rem; }
+  .hs-direction { font-size: 0.8rem; color: var(--ink); margin: 0 0 0.6rem; letter-spacing: 0.04em; }
+  .hs-encryption {
+    display: inline-block;
+    font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase;
+    border: 1px solid var(--silver-dim); color: var(--silver);
+    padding: 0.35rem 0.7rem; margin: 0 0 1.4rem;
+    transition: color 0.4s ease, border-color 0.4s ease;
+  }
+  .hs-encryption[data-state='handshake-encrypted'],
+  .hs-encryption[data-state='application-encrypted'] { border-color: var(--crimson-deep); color: var(--signal); }
+  .hs-step-title { font-size: clamp(1.9rem, 3vw, 2.7rem); line-height: 1.08; margin-bottom: 1rem; }
+  .hs-step-body { color: #cfc9bd; font-size: 1.08rem; margin: 0 0 1.6rem; }
+  .wire-heading { font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--silver-dim); margin: 0 0 0.5rem; }
+  .wire { list-style: none; margin: 0 0 1rem; padding: 0; font-size: 0.82rem; color: var(--silver); }
+  .wire li { padding: 0.4rem 0 0.4rem 1.1rem; border-top: 1px solid var(--rule); position: relative; }
+  .wire li::before { content: '—'; position: absolute; left: 0; color: var(--crimson-deep); }
+  .hs-controls { margin-top: 1.8rem; }
+  .scrub-label { display: inline-flex; align-items: center; gap: 0.7rem; color: var(--silver); }
+  .scrub-label input { width: 130px; }
+  .hs-step-buttons { display: flex; flex-wrap: wrap; gap: 0.35rem 1rem; margin-top: 1.2rem; }
+  .hs-step-buttons button {
+    appearance: none; background: none; border: 0; cursor: pointer;
+    font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.06em;
+    color: var(--silver-dim); padding: 0.3rem 0.1rem;
+    border-bottom: 1px solid transparent;
+    transition: color 0.25s ease;
+  }
+  .hs-step-buttons button:hover { color: var(--ink); }
+  .hs-step-buttons button.is-active { color: var(--signal); border-bottom-color: var(--crimson-deep); }
+
+  .hs-stage-wrap { border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 1.4rem 0 0.4rem; margin-bottom: 2rem; }
+  .hs-forms { display: flex; justify-content: space-between; gap: 1rem; }
+  .hs-form { border-top: 2px solid var(--rule); padding-top: 0.9rem; transition: border-color 0.5s ease; max-width: 46%; }
+  .hs-form-right { text-align: right; }
+  .hs-form.is-sending { border-top-color: var(--signal); }
+  .hs-form.is-receiving { border-top-color: var(--silver); }
+  .hs-form-role { font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--silver-dim); margin: 0 0 0.3rem; }
+  .hs-form-name { font-size: clamp(2rem, 4.5vw, 3.4rem); font-style: italic; line-height: 1; margin: 0 0 0.5rem; transition: color 0.5s ease; }
+  .hs-form.is-sending .hs-form-name { color: var(--signal); }
+  .hs-form-detail { font-size: 0.74rem; color: var(--silver); margin: 0; line-height: 1.7; }
+
+  .hs-packet-svg { width: 100%; height: auto; display: block; }
+  .hs-packet-label { font-family: var(--mono); font-size: 15px; letter-spacing: 0.12em; fill: var(--silver); text-transform: uppercase; }
+  .hs-packet-core { fill: var(--ink); }
+  .hs-packet-halo { fill: none; stroke: var(--silver); stroke-width: 1; opacity: 0.5; }
+  #hs-packet.is-encrypted .hs-packet-core { fill: var(--signal); }
+  #hs-packet.is-encrypted .hs-packet-halo { stroke: var(--signal); opacity: 0.8; }
+  #hs-packet-2 .hs-packet-core { fill: var(--signal); }
+  #hs-packet-2 .hs-packet-halo { stroke: var(--signal); }
+  .hs-packet-foot { font-size: 13px; fill: var(--silver-dim); letter-spacing: 0.08em; }
+
+  .diagram-heading { font-size: 0.8rem; letter-spacing: 0.08em; color: var(--ink); margin: 0 0 1rem; }
+  .diagram-heading span { color: var(--silver-dim); }
+  .hs-diagram { width: 100%; height: auto; display: block; }
+  .hs-lane-name { font-size: 20px; font-style: italic; fill: var(--ink); font-family: var(--serif); }
+  .hs-lane-line { stroke: var(--rule); stroke-width: 1.4; }
+  .hs-phase-line { stroke: var(--silver-dim); stroke-width: 1; }
+  .hs-phase-text { font-size: 10.5px; letter-spacing: 0.07em; fill: var(--silver-dim); text-transform: uppercase; }
+  .hs-phase.is-active .hs-phase-line { stroke: var(--signal); }
+  .hs-phase.is-active .hs-phase-text { fill: var(--signal); }
+  .hs-msg { opacity: 0.38; transition: opacity 0.45s ease; }
+  .hs-msg.is-done { opacity: 0.8; }
+  .hs-msg.is-active { opacity: 1; }
+  .hs-msg-name { font-size: 15px; fill: var(--silver); }
+  .hs-msg.is-active .hs-msg-name { fill: var(--ink); }
+  .hs-msg-note { font-size: 12.5px; fill: var(--silver-dim); }
+  .hs-msg.is-active .hs-msg-note { fill: var(--silver); }
+  .hs-msg-arrow { stroke-width: 1.6; }
+  .hs-plain { stroke: var(--silver); }
+  .hs-encrypted { stroke: var(--crimson-deep); }
+  .hs-app { stroke: var(--signal); stroke-dasharray: 6 5; }
+  .hs-msg.is-active .hs-msg-arrow { stroke-width: 2.6; }
+  .hs-msg.is-active .hs-encrypted { stroke: var(--signal); }
+  .hs-arrowhead { fill: var(--silver); }
+  .hs-arrowhead-active { fill: var(--signal); }
+  .hs-footnotes { margin-top: 1.6rem; font-size: 0.95rem; }
+  .hs-footnotes .mono { color: var(--signal); }
+  @media (max-width: 640px) {
+    .hs-msg-note { display: none; }
+    .hs-phase-text { font-size: 12px; }
+    .hs-lane-name { font-size: 24px; }
+  }
+
+  /* ----- identity ----- */
+  .id-controls { margin-bottom: 1.6rem; }
+  .id-controls input[type='range'] { width: 120px; }
+  .cert-stage { position: relative; height: 780px; overflow: clip; margin-top: 0.5rem; }
+  @media (max-width: 640px) { .cert-stage { height: 880px; } }
+  .cert-links { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .cert-link-path { transition: opacity 0.3s ease; }
+  .cert-layer {
+    position: absolute;
+    width: min(500px, 86%);
+    background: rgba(20, 21, 27, 0.97);
+    border: 1px solid var(--silver-dim);
+    padding: 1.15rem 1.3rem 0.9rem;
+    transition: opacity 0.45s ease, transform 0.18s linear;
+    will-change: transform;
+  }
+  .cert-server { left: 0%; bottom: 2%; z-index: 10; border-left: 3px solid var(--signal); }
+  .cert-intermediate { left: 9%; top: 37%; z-index: 9; }
+  .cert-root { left: 17%; top: 10%; z-index: 8; }
+  @media (max-width: 640px) {
+    .cert-layer { width: 90%; }
+    .cert-server { left: 0; bottom: 1%; }
+    .cert-intermediate { left: 4%; top: 39%; }
+    .cert-root { left: 8%; top: 11%; }
+  }
+  .cert-layer.is-dimmed { opacity: 0.25; }
+  .cert-layer.is-focused { border-color: var(--signal); }
+  .cert-kind { font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--signal); margin: 0 0 0.8rem; }
+  .cert-fields { margin: 0; font-size: 0.8rem; }
+  .cert-fields div { display: flex; gap: 1.2rem; padding: 0.42rem 0; border-top: 1px solid var(--rule); }
+  .cert-fields dt { flex: 0 0 7.5rem; color: var(--silver-dim); letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.68rem; padding-top: 0.18rem; }
+  .cert-fields dd { margin: 0; color: var(--ink); }
+  .cert-note { font-size: 0.74rem; color: var(--silver-dim); margin-top: 1rem; line-height: 1.7; }
+
+  /* ----- transformation ----- */
+  .disclaimer {
+    border-left: 3px solid var(--crimson-deep);
+    padding: 0.4rem 0 0.4rem 1.2rem;
+    margin-top: 2rem;
+  }
+  .disclaimer-title { font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--signal); margin: 0 0 0.6rem; }
+  .disclaimer p:last-child { color: #cfc9bd; margin: 0; font-size: 1.05rem; }
+  .tr-stage { height: 150px; margin-bottom: 0.6rem; opacity: 0.85; }
+  .tr-display {
+    font-size: clamp(2rem, 4.2vw, 3.3rem);
+    line-height: 1.18;
+    margin: 0 0 1.2rem;
+    min-height: 3.6em;
+    word-break: break-word;
+    transition: color 0.3s ease;
+  }
+  .tr-mono {
+    font-size: 0.72rem; color: var(--silver-dim);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    border-top: 1px solid var(--rule); padding-top: 0.7rem; margin: 0 0 1.8rem;
+  }
+  .tr-slider-label { display: flex; align-items: center; gap: 1.2rem; font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--silver); }
+  .tr-slider-label input { flex: 1; }
+  .tr-state { font-size: 0.8rem; color: var(--signal); margin: 0.9rem 0 2rem; letter-spacing: 0.06em; }
+  .tr-notes p { margin-bottom: 1rem; }
+
+  /* ----- exit ----- */
+  .exit-grid {
+    display: grid; grid-template-columns: 1fr minmax(280px, 420px); gap: clamp(2rem, 5vw, 5rem);
+    max-width: 1560px; margin: 0 auto; align-items: start;
+  }
+  @media (max-width: 900px) { .exit-grid { grid-template-columns: 1fr; } }
+  .exit-message { font-size: 1.05rem; color: var(--ink); margin: 0 0 1.8rem; line-height: 1.8; }
+  .exit-nav { list-style: none; margin: 0; padding: 0; font-size: 0.85rem; }
+  .exit-nav li { border-top: 1px solid var(--rule); }
+  .exit-nav a { display: block; padding: 0.9rem 0; color: var(--silver); }
+  .exit-nav a:hover { color: var(--signal); }
+</style>

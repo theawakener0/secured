@@ -1,0 +1,147 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import '../styles/assignment.css';
+
+const base = import.meta.env.BASE_URL;
+---
+
+<BaseLayout title="References" description="References for the Secured exhibition.">
+  <section class="assign" aria-labelledby="references-title">
+    <p class="kicker">Assignment — references</p>
+    <h1 id="references-title">Checked, <em>not</em> invented.</h1>
+    <p class="assign-lede">
+      Every technical claim in the exhibition was verified against the
+      sources below before it was written. Section numbers point exactly
+      to where each claim lives.
+    </p>
+
+    <div class="assign-grid">
+      <div class="assign-note">
+        <p>
+          The exhibition’s copy follows these documents closely: TLS 1.3
+          for the protocol rooms, the X.509 profile for certificates.
+          Anything outside them (for example, encrypted Client Hello) is
+          flagged on the page as being outside RFC 8446.
+        </p>
+        <p>
+          <a style="color:var(--signal)" href={`${base}#handshake`}>← Back to the handshake figure</a>
+        </p>
+      </div>
+
+      <div>
+        <div class="ref-item">
+          <p class="ref-citation">
+            Rescorla, E. (2018). <em>The Transport Layer Security (TLS) Protocol Version 1.3.</em> RFC 8446. IETF.
+          </p>
+          <p class="ref-used">
+            <a href="https://www.rfc-editor.org/rfc/rfc8446.html" target="_blank" rel="noopener">rfc-editor.org/rfc/rfc8446 ↗</a>
+            <br />Used for: §1 properties; §1.2 (all messages after ServerHello encrypted); §2 Fig. 1
+            (full handshake &amp; phases); §4.1.2 ClientHello; §4.1.3 ServerHello; §4.2 server_name note;
+            §4.3.1 EncryptedExtensions; §4.4.1–4.4.4 Certificate / CertificateVerify / Finished;
+            §5–5.3 record &amp; AEAD protection; §7.1 key schedule; App. E.3 traffic analysis.
+          </p>
+        </div>
+
+        <div class="ref-item">
+          <p class="ref-citation">
+            Cooper, D. et al. (2008). <em>Internet X.509 Public Key Infrastructure Certificate and Certificate Revocation List (CRL) Profile.</em> RFC 5280. IETF / NIST.
+          </p>
+          <p class="ref-used">
+            <a href="https://www.rfc-editor.org/rfc/rfc5280.html" target="_blank" rel="noopener">rfc-editor.org/rfc/rfc5280 ↗</a>
+            <br />Used for: §4.1 certificate structure (subject, issuer, validity, signature);
+            §4.2.1.6 subjectAltName; §4.2.1.9 BasicConstraints; §6 certification path validation
+            to a trust anchor.
+          </p>
+        </div>
+
+        <div class="ref-item">
+          <p class="ref-citation">
+            Eastlake, D. (2011). <em>Transport Layer Security (TLS) Extensions: Extension Definitions.</em> RFC 6066. IETF — referenced indirectly, as the definition of the
+            <span class="mono">server_name</span> extension that RFC 8446 §4.2 lists for ClientHello.
+          </p>
+          <p class="ref-used">
+            Cited only through RFC 8446 §4.2; the exhibition never attributes SNI behaviour to
+            RFC 8446 alone.
+          </p>
+        </div>
+
+        <div class="ref-item">
+          <p class="ref-citation">
+            Ministry of Education and Technical Education, Egypt (2026).
+            <em>Programming and Artificial Intelligence, Part One: An Introduction to Information
+            and Communication Technology</em> — Egyptian Baccalaureate, 2nd Year.
+          </p>
+          <p class="ref-used">
+            Used for: §2-1 “Cryptographic Technologies and Authentication” (printed pp. 33–40:
+            HTTPS definition p. 34, 3-stage model &amp; “HTTPS Communication Flow” diagram
+            pp. 34–35, certificates/signatures p. 36); §2-2 Network Security Design
+            (pp. 41–47, tangential); §3-2 Web Application Communication Methods
+            (pp. 62–67: HTTPS p. 63, “SSL/TLS” wording pp. 65, 67).
+            Extracted and cross-checked in <span class="mono">docs/textbook-research.md</span>;
+            where its shorthand differs from TLS 1.3 (notably the book’s own p. 34 note that
+            current TLS uses Diffie–Hellman agreement), this site follows RFC 8446 and says so.
+          </p>
+        </div>
+
+        <div class="ref-item">
+          <p class="ref-citation">
+            MDN Web Docs — <em>Transport Layer Security (TLS)</em>; <em>Glossary: HTTPS</em>. Mozilla.
+          </p>
+          <p class="ref-used">
+            <a href="https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Transport_Layer_Security" target="_blank" rel="noopener">developer.mozilla.org — TLS ↗</a>
+            {' · '}
+            <a href="https://developer.mozilla.org/en-US/docs/Glossary/HTTPS" target="_blank" rel="noopener">Glossary: HTTPS ↗</a>
+            <br />Used for: plain-language cross-checks — HTTPS as encrypted HTTP; TLS’s three
+            protections (confidentiality, tamper detection, authentication); TLS 1.3 as the current
+            version. MDN’s fetched pages describe the handshake as abstract agreements rather than
+            the RFC message sequence, so message-level claims here rest on RFC 8446.
+          </p>
+        </div>
+
+        <div class="ref-item">
+          <p class="ref-citation">
+            McKay, K. A. &amp; Cooper, D. A. (2019). <em>Guidelines for the Selection, Configuration,
+            and Use of Transport Layer Security (TLS) Implementations.</em> NIST SP 800-52 Rev. 2.
+          </p>
+          <p class="ref-used">
+            <a href="https://csrc.nist.gov/pubs/sp/800/52/r2/final" target="_blank" rel="noopener">csrc.nist.gov — SP 800-52 Rev. 2 ↗</a>
+            {' · DOI 10.6028/NIST.SP.800-52r2'}
+            <br />Used for: configuration-level corroboration only — TLS 1.3 support required by
+            2024-01-01 for US federal systems (§§3.1, 4.1), preference for ephemeral (forward-secret)
+            key exchange and AEAD suites (§3.3), certificate path/name validation (§4.5).
+            SP 800-52r2 is federal configuration guidance; RFC 8446 defines the protocol.
+          </p>
+        </div>
+
+        <h2 style="font-size:1.6rem; font-style:italic; font-weight:400; margin:2.4rem 0 0.4rem">Where each claim is used</h2>
+        <table class="claim-table">
+          <thead>
+            <tr><th>Room</th><th>Claim</th><th>Verified in</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Channel</td><td>TLS does not hide length; timing/size analysis remains possible</td><td>RFC 8446 §1, §5.2, App. E.3</td></tr>
+            <tr><td>Channel</td><td>Opening ClientHello travels before protection begins; SNI often readable</td><td>RFC 8446 §5.1, §4.2 (RFC 6066 for SNI)</td></tr>
+            <tr><td>Handshake</td><td>Full sequence, directions, and who encrypts what</td><td>RFC 8446 §2 Fig. 1; §4.1–4.4</td></tr>
+            <tr><td>Handshake</td><td>CertificateVerify = proof of private-key possession for this handshake</td><td>RFC 8446 §4.4.3</td></tr>
+            <tr><td>Identity</td><td>Subject, issuer, validity interval, SAN name, signature fields</td><td>RFC 5280 §4.1, §4.2.1.6</td></tr>
+            <tr><td>Identity</td><td>Chain validates to a pre-stored trust anchor; root may be omitted</td><td>RFC 5280 §6; RFC 8446 §4.4.2</td></tr>
+            <tr><td>Transformation</td><td>AEAD confidentiality + integrity; fresh per-record nonce; derived traffic keys</td><td>RFC 8446 §1, §5.2–5.3, §7.1</td></tr>
+            <tr><td>Handshake</td><td>Textbook shorthand (certificate → encrypted common key → data) vs TLS 1.3 agreement — textbook itself notes current TLS uses Diffie–Hellman</td><td>Textbook §2-1 pp. 34–35; RFC 8446 §1.2, §7.1</td></tr>
+            <tr><td>Channel</td><td>Textbook’s “SSL/TLS” naming (legacy); modern protocol name is TLS, HTTPS = HTTP over TLS</td><td>Textbook §3-2 pp. 63–67; MDN Glossary: HTTPS</td></tr>
+            <tr><td>Identity</td><td>“Verified through a CA” (textbook shorthand) vs chain to trust anchor + CertificateVerify live proof</td><td>Textbook p. 34, p. 36; RFC 5280 §6; RFC 8446 §4.4.3; NIST SP 800-52r2 §4.5</td></tr>
+          </tbody>
+        </table>
+
+        <div class="panel" style="margin-top:2.4rem">
+          <p class="panel-title">Still to add, by the author</p>
+          <p>
+            Any further sources (museum/installation references, editorial
+            or design sources, survey tooling) will be added here by the
+            author after verification — they are intentionally not listed
+            yet rather than invented.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

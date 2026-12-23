@@ -24,6 +24,7 @@ temp/
 
 # Dependencies / build output (common)
 node_modules/
+.astro/
 dist/
 build/
 __pycache__/
