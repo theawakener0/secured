@@ -9,6 +9,8 @@ interface Props {
 
 const { title, description = 'Secured — an interactive exhibition about HTTPS and TLS. One message, followed through four chapters.' } = Astro.props;
 const base = import.meta.env.BASE_URL;
+// Hide survey links until the author replaces the placeholder URL in src/config.ts.
+const showSurvey = !SURVEY_URL.includes('REPLACE_WITH_SURVEY_ID');
 ---
 
 <!doctype html>
@@ -40,7 +42,7 @@ const base = import.meta.env.BASE_URL;
         <a href={`${base}#identity`} data-hide-small>Identity</a>
         <a href={`${base}#transformation`} data-hide-small>Transformation</a>
         <a href={`${base}check/`} data-hide-small>Knowledge&nbsp;check</a>
-        <a class="survey-link" href={SURVEY_URL} target="_blank" rel="noopener">Survey ↗</a>
+        {showSurvey && <a class="survey-link" href={SURVEY_URL} target="_blank" rel="noopener">Survey ↗</a>}
       </nav>
     </header>
 
@@ -54,8 +56,12 @@ const base = import.meta.env.BASE_URL;
         <a href={`${base}journal/`}>Research journal</a>
         {' · '}
         <a href={`${base}references/`}>References</a>
-        {' · '}
-        <a href={SURVEY_URL} target="_blank" rel="noopener">Take the survey</a>
+        {showSurvey && (
+          <>
+            {' · '}
+            <a href={SURVEY_URL} target="_blank" rel="noopener">Take the survey</a>
+          </>
+        )}
       </span>
       <span>Technical claims checked against RFC 8446.</span>
     </footer>
