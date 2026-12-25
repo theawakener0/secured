@@ -1,7 +1,7 @@
 /**
  * The visitor's one message, threaded through every chapter.
  * Stored in sessionStorage so it survives navigation between
- * the exhibition and the assignment pages, and broadcast via
+ * the exhibition and the References page, and broadcast via
  * a CustomEvent so every chapter updates live while typing.
  */
 

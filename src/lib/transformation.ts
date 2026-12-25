@@ -60,10 +60,10 @@ export function initTransformation() {
     }
     if (stateLabel) {
       stateLabel.textContent =
-        amount < 0.08 ? 'Readable — as written'
-        : amount < 0.55 ? 'Fading — half-legible'
-        : amount < 0.92 ? 'Nearly noise'
-        : 'Apparent noise — still reversible here, by the slider';
+        amount < 0.08 ? 'The text is readable.'
+        : amount < 0.55 ? 'The text is partly readable.'
+        : amount < 0.92 ? 'The text is mostly unreadable.'
+        : 'The text looks like noise. Here, moving the slider back makes it readable again.';
     }
     // spans carry per-char opacity falloff for a more sculptural feel on desktop:
     // (kept simple/textContent for screen readers; the visual scramble is the text itself)

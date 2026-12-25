@@ -22,12 +22,12 @@ export function initChannel(fields: Map<HTMLCanvasElement, FilamentField>) {
   function packetText(m: 'http' | 'https', msg: string) {
     if (m === 'http') {
       return {
-        label: 'On the wire — readable by anyone in between',
+        label: 'With HTTP: the sentence is readable in transit',
         text: `GET /message HTTP/1.1   Host: museum.example\n“${msg}”`,
       };
     }
     return {
-      label: 'On the wire — envelope visible, letter sealed',
+      label: 'With HTTPS: payload protected by TLS record keys',
       text: '▮▮▮ ▮▮▮▮▮▮▮ ▮▮▮▮▮▮ ▮▮▮▮▮▮▮▮ ▮▮▮.\n(payload protected by TLS record keys)',
     };
   }
@@ -43,8 +43,8 @@ export function initChannel(fields: Map<HTMLCanvasElement, FilamentField>) {
     seeHttps?.classList.toggle('is-dimmed', !isHttps);
     if (noteEl) {
       noteEl.textContent = isHttps
-        ? 'HTTPS wraps the same conversation in TLS. The words become unreadable in transit — but the fact, size and timing of the journey remain.'
-        : 'Plain HTTP sends your sentence as it is written. Anyone positioned along the path — a network, a provider, a shared Wi-Fi — can read it, copy it, or alter it.';
+        ? 'With HTTPS, the sentence is sent using TLS and is not readable in transit. Its destination, size, and timing are still visible.'
+        : 'With HTTP, the sentence is sent exactly as written. Anyone on the network path can read it, copy it, or change it.';
     }
     field?.setOptions(
       isHttps

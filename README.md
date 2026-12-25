@@ -32,15 +32,12 @@ ASTRO_BASE=/secured/ npm run build
 
 - Replace the survey placeholder in `src/config.ts` (`SURVEY_URL`) with the
   real Google Forms URL.
-- Add knowledge-check questions in `src/lib/knowledge.ts` (`QUESTIONS`).
-- Write research-journal entries (the Journal page is a local drafting aid;
-  copy entries into the submitted document).
 - Add any further references on the References page after verification.
 
 ## Structure
 
 - `src/pages/index.astro` — the exhibition (all four chapters)
-- `src/pages/check.astro`, `journal.astro`, `references.astro` — assignment pages
+- `src/pages/references.astro` — the References page
 - `src/lib/handshake.ts` — the TLS 1.3 handshake step model and stage/diagram sync
 - `src/lib/filaments.ts` — shared filament canvas engine (pointer deform, click pulse, reduced-motion aware)
 - `src/lib/message.ts` — the visitor's sentence, shared across chapters

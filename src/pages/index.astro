@@ -12,12 +12,12 @@ const showSurvey = !SURVEY_URL.includes('REPLACE_WITH_SURVEY_ID');
     <div class="hero-copy reveal">
       <h1 id="hero-title">Secured<span class="period">.</span></h1>
       <p class="hero-lede">
-        One message. Type a sentence, then follow it as it
-        crosses the network through a channel, a handshake, and more.
+        Type one sentence, and follow it through Channel, Handshake,
+        Identity, and Transformation.
       </p>
 
       <form class="msg-form" id="msg-form">
-        <label for="msg-input">Write one sentence. It will travel through the network.</label>
+        <label for="msg-input">Type one sentence to start.</label>
         <div class="msg-row">
           <input
             id="msg-input"
@@ -29,11 +29,11 @@ const showSurvey = !SURVEY_URL.includes('REPLACE_WITH_SURVEY_ID');
           />
           <a class="begin-link" href="#channel">Begin&nbsp;↓</a>
         </div>
-        <p class="msg-hint mono">Stored only in this browser tab. It never leaves your device — which is rather the point.</p>
+        <p class="msg-hint mono">The sentence is stored only in this browser tab. It is not sent anywhere.</p>
       </form>
 
       <p class="sentence-now mono" aria-live="polite">
-        Now travelling: <span data-message>Meet me by the north door at noon.</span>
+        Your sentence: <span data-message>Meet me by the north door at noon.</span>
       </p>
     </div>
 
@@ -44,7 +44,7 @@ const showSurvey = !SURVEY_URL.includes('REPLACE_WITH_SURVEY_ID');
         <path d="M0 340 C 200 290, 340 390, 540 310 S 760 280, 800 310" fill="none" stroke="#55565e" stroke-width="1"/>
       </svg>
       <canvas data-filaments data-density="30" data-speed="0.06" data-crimson-ratio="0.22"></canvas>
-      <p class="stage-caption mono">Fig. 0 — The filaments. Touch them. Click, and send a pulse.</p>
+      <p class="stage-caption mono">Figure 0. Move your pointer over the lines. Click to send a pulse through them.</p>
     </div>
     <p class="vertical-label hero-vertical" aria-hidden="true">HTTPS · TLS 1.3 · one message</p>
   </section>
@@ -54,23 +54,25 @@ const showSurvey = !SURVEY_URL.includes('REPLACE_WITH_SURVEY_ID');
     <div class="chapter-grid">
       <div class="reveal">
         <p class="kicker">01 — Channel</p>
-        <h2 class="chapter-title" id="channel-title">What the <em>wire</em> can see.</h2>
+        <h2 class="chapter-title" id="channel-title">What an observer can still see</h2>
         <p class="lede">
-          Before anything is protected, there is a journey. HTTP sends your
-          sentence exactly as written. HTTPS wraps the same journey in TLS —
-          the words are sealed, but the journey itself still shows.
+          HTTP sends your sentence exactly as written. HTTPS sends the same
+          sentence using TLS, so the words are not readable in transit. The
+          destination, timing, and size of the message are still visible.
         </p>
         <div class="body-copy">
           <p id="ch-mode-note">
-            HTTPS wraps the same conversation in TLS. The words become unreadable
-            in transit — but the fact, size and timing of the journey remain.
+            With HTTPS, the sentence is sent using TLS and is not readable in
+            transit. Its destination, size, and timing are still visible.
           </p>
           <p>
-            An observer on the path can still see the destination’s IP address —
-            packets must be addressed to arrive — and can measure <strong>when</strong> messages are sent and <strong>how large</strong> they are. Record
-            lengths leak through TLS; senders may pad, but padding is optional.
-            And when a client begins, it often names the server it wants in the
-            opening ClientHello (SNI), in the clear.
+            An observer on the network can still see the destination IP
+            address. Packets have to be addressed to reach their destination.
+            The observer can also measure <strong>when</strong> messages are sent and
+            <strong>how large</strong> they are. TLS does not hide record lengths. A sender
+            can add padding, but padding is optional. At the start of a
+            connection, the client often names the server it wants in the
+            ClientHello, using server_name (SNI). That name is sent in plaintext.
           </p>
         </div>
         <p class="ref-line">
@@ -93,7 +95,7 @@ const showSurvey = !SURVEY_URL.includes('REPLACE_WITH_SURVEY_ID');
           <canvas id="channel-canvas" data-filaments data-density="22" data-speed="0.055" data-crimson-ratio="0.3"></canvas>
         </div>
 
-        <p class="packet-label mono" id="ch-packet-label">On the wire — envelope visible, letter sealed</p>
+        <p class="packet-label mono" id="ch-packet-label">With HTTPS: payload protected by TLS record keys</p>
         <pre class="packet mono" id="ch-packet" aria-live="polite">▮▮▮ ▮▮▮▮▮▮▮ ▮▮▮▮▮▮ ▮▮▮▮▮▮▮▮ ▮▮▮.
 (payload protected by TLS record keys)</pre>
 
@@ -101,17 +103,17 @@ const showSurvey = !SURVEY_URL.includes('REPLACE_WITH_SURVEY_ID');
           <div id="ch-see-http">
             <h3 class="see-title">Over HTTP, an observer can read</h3>
             <ul class="see-list mono">
-              <li>your sentence, path &amp; headers</li>
+              <li>your sentence, path, and headers</li>
               <li>anyone can alter it in transit</li>
-              <li>destination, timing, size</li>
+              <li>destination, timing, and size</li>
             </ul>
           </div>
           <div id="ch-see-https" class="is-dimmed">
             <h3 class="see-title">Over HTTPS, an observer can still see</h3>
             <ul class="see-list mono">
-              <li><s>your sentence, path &amp; headers</s> — sealed by TLS</li>
+              <li>your sentence, path, and headers (protected by TLS)</li>
               <li>destination IP address</li>
-              <li>timing &amp; record sizes (length leaks)</li>
+              <li>timing and record sizes (TLS does not hide length)</li>
               <li>often: the server name (SNI) at the start</li>
             </ul>
           </div>
@@ -125,17 +127,17 @@ const showSurvey = !SURVEY_URL.includes('REPLACE_WITH_SURVEY_ID');
     <div class="chapter-grid hs-grid">
       <div class="hs-panel reveal" id="hs-panel">
         <p class="kicker">02 — Handshake</p>
-        <h2 class="chapter-title" id="handshake-title">Two strangers agree, <em>in public</em>, on a secret.</h2>
+        <h2 class="chapter-title" id="handshake-title">How the client and server agree on keys</h2>
 
         <p class="hs-step-meta mono">
           <span id="hs-step-index">00 / 08</span>
           <span class="hs-meta-dot" aria-hidden="true">·</span>
-          <span id="hs-step-name">Before it begins</span>
+          <span id="hs-step-name">Before the handshake</span>
         </p>
         <p class="hs-direction mono" id="hs-direction">No message has been sent yet</p>
-        <p class="hs-encryption mono" id="hs-encryption" data-state="none">Two strangers, one open channel</p>
+        <p class="hs-encryption mono" id="hs-encryption" data-state="none">No encryption yet</p>
 
-        <h3 class="hs-step-title" id="hs-step-title">Two strangers, in public.</h3>
+        <h3 class="hs-step-title" id="hs-step-title">The client and server have not connected yet.</h3>
         <p class="hs-step-body" id="hs-step-body"></p>
 
         <p class="wire-heading mono">On the wire</p>
@@ -146,7 +148,7 @@ const showSurvey = !SURVEY_URL.includes('REPLACE_WITH_SURVEY_ID');
           <button type="button" class="text-btn" id="hs-prev" disabled>← Prev</button>
           <button type="button" class="text-btn" id="hs-play" aria-pressed="false">Play</button>
           <button type="button" class="text-btn" id="hs-next">Next →</button>
-          <label class="scrub-label" for="hs-scrub">Scrub
+          <label class="scrub-label" for="hs-scrub">Step
             <input type="range" id="hs-scrub" min="0" max="8" step="1" value="0" aria-label="Handshake step" />
           </label>
         </div>
@@ -193,8 +195,8 @@ const showSurvey = !SURVEY_URL.includes('REPLACE_WITH_SURVEY_ID');
               <circle r="17" class="hs-packet-halo" />
               <circle r="8" class="hs-packet-core" />
             </g>
-            <text x="150" y="170" text-anchor="middle" class="hs-packet-foot mono">key share + hello</text>
-            <text x="650" y="170" text-anchor="middle" class="hs-packet-foot mono">key share + proof</text>
+            <text x="150" y="170" text-anchor="middle" class="hs-packet-foot mono">key share from client</text>
+            <text x="650" y="170" text-anchor="middle" class="hs-packet-foot mono">key share from server</text>
           </svg>
         </div>
 
@@ -270,7 +272,7 @@ const showSurvey = !SURVEY_URL.includes('REPLACE_WITH_SURVEY_ID');
             <text x="150" y="442" text-anchor="middle" class="hs-msg-name mono">[ Application Data ]</text>
             <line x1="264" y1="436" x2="582" y2="436" class="hs-msg-arrow hs-app" marker-end="url(#hs-arrow)" />
             <line x1="586" y1="456" x2="258" y2="456" class="hs-msg-arrow hs-app" marker-end="url(#hs-arrow)" />
-            <text x="400" y="480" text-anchor="middle" class="hs-msg-note mono">* epilogue — after the handshake</text>
+            <text x="400" y="480" text-anchor="middle" class="hs-msg-note mono">* After the handshake — not a handshake message</text>
           </g>
 
           <text x="260" y="522" text-anchor="middle" class="hs-lane-name mono">client</text>
@@ -280,20 +282,20 @@ const showSurvey = !SURVEY_URL.includes('REPLACE_WITH_SURVEY_ID');
         <div class="hs-footnotes body-copy">
           <p>
             <span class="mono">*</span> SNI is shown as it behaves in classic TLS 1.3 deployments: often readable at
-            the start. Encrypted Client Hello is a separate mechanism outside RFC 8446, so this exhibition says
+            the start. Encrypted Client Hello is a separate mechanism outside RFC 8446, so this page says
             “often”, not “always”.
           </p>
           <p>
-            <span class="mono">How the secret is born:</span> the two ephemeral shares are combined and run through
-            HKDF (RFC 8446 §7.1) to derive separate handshake and application traffic secrets for each direction.
-            An observer who saw both shares cannot recompute it. Optional paths — pre-shared keys, 0-RTT early data,
-            HelloRetryRequest — are deliberately left outside this room.
+            <span class="mono">Deriving the secrets:</span> the two ephemeral key shares are combined and run through
+            HKDF (RFC 8446 §7.1). This derives separate handshake and application traffic secrets for each direction.
+            An observer who saw both shares cannot recompute them. This page does not cover optional features:
+            pre-shared keys, 0-RTT early data, or HelloRetryRequest.
           </p>
           <p>
-            <span class="mono">In your textbook:</span> §2-1 teaches a three-stage shorthand — server sends its
-            certificate, browser sends a common key encrypted to the server’s public key, then data flows.
-            Its own note (p. 34) adds that current TLS uses Diffie–Hellman agreement instead — that agreement
-            is the flow drawn above. Details and page references: <a href={`${base}references/`}>References</a>.
+            <span class="mono">Textbook comparison (§2-1):</span> the textbook uses a three-stage shorthand: the server
+            sends its certificate, the browser sends a common key encrypted to the server’s public key, and then data
+            flows. A note on page 34 says current TLS uses Diffie–Hellman key agreement instead. That agreement is the
+            flow shown above. See <a href={`${base}references/`}>References</a> for page numbers.
           </p>
         </div>
       </div>
@@ -305,29 +307,33 @@ const showSurvey = !SURVEY_URL.includes('REPLACE_WITH_SURVEY_ID');
     <div class="chapter-grid">
       <div class="reveal">
         <p class="kicker">03 — Identity</p>
-        <h2 class="chapter-title" id="identity-title">Who signed <em>whom</em>?</h2>
+        <h2 class="chapter-title" id="identity-title">How the client verifies the server certificate</h2>
         <p class="lede">
-          A certificate is a signed statement: this public key belongs to
-          this name, attested by an authority that stakes its key on it.
-          Pull the layers apart and follow the signatures upward.
+          A certificate contains a signed statement that a public key belongs
+          to a name. A certificate authority signs the certificate with its
+          own key to attest to that statement. The layers below can be
+          separated so you can follow each signature to the authority that made it.
         </p>
         <div class="body-copy">
           <p>
             Each layer is <strong>signed by the layer above it</strong>. The
-            server certificate is signed by the intermediate; the intermediate
-            by the root. The client checks every signature, the domain name
-            in the certificate, and that today falls inside the validity dates.
+            intermediate authority signs the server certificate. The root
+            authority signs the intermediate certificate. The client checks
+            every signature. It checks that the domain name in the certificate
+            matches the server it contacted, and that the current date is
+            within the validity period.
           </p>
           <p>
-            The root signs itself — and that alone would prove nothing. Trust
-            comes from the copy of the root already stored, out of band, in
-            the client’s trust store. The server need not even send it.
+            The root certificate is self-signed. A self-signature alone proves
+            nothing. Trust comes from the copy of the root certificate that is
+            already stored on the client, outside the connection, in its trust
+            store. The server does not need to send the root certificate.
           </p>
           <p>
-            And remember the handshake: presenting a certificate proves
-            nothing live. <span class="mono">CertificateVerify</span> — the
-            signature over this very handshake — proves the server actually
-            holds the private key.
+            Presenting a certificate does not by itself prove that the server
+            holds the private key. In the handshake, <span class="mono">CertificateVerify</span>
+            is a signature over the handshake itself. It proves that the server
+            holds the private key for this connection.
           </p>
         </div>
         <p class="ref-line">
@@ -342,7 +348,7 @@ const showSurvey = !SURVEY_URL.includes('REPLACE_WITH_SURVEY_ID');
           <button type="button" class="text-btn" data-id-show="server" aria-pressed="false">Server</button>
           <button type="button" class="text-btn" data-id-show="intermediate" aria-pressed="false">Intermediate</button>
           <button type="button" class="text-btn" data-id-show="root" aria-pressed="false">Root</button>
-          <label class="scrub-label" for="id-separation">Pull apart
+          <label class="scrub-label" for="id-separation">Separate the layers
             <input type="range" id="id-separation" min="0" max="100" step="1" value="30" aria-label="Certificate layer separation" />
           </label>
         </div>
@@ -359,7 +365,7 @@ const showSurvey = !SURVEY_URL.includes('REPLACE_WITH_SURVEY_ID');
               <div><dt>Subject</dt><dd>Museum Example Root CA</dd></div>
               <div><dt>Issuer</dt><dd>itself (self-signed)</dd></div>
               <div><dt>CA</dt><dd>CA:TRUE</dd></div>
-              <div><dt>Trust</dt><dd>pre-stored by client / OS — may be omitted from the chain</dd></div>
+              <div><dt>Trust</dt><dd>stored on the client in advance; the server may omit it from the chain it sends</dd></div>
             </dl>
           </article>
 
@@ -369,7 +375,7 @@ const showSurvey = !SURVEY_URL.includes('REPLACE_WITH_SURVEY_ID');
               <div><dt>Subject</dt><dd>Museum Example Intermediate CA</dd></div>
               <div><dt>Issuer</dt><dd>Museum Example Root CA</dd></div>
               <div><dt>CA</dt><dd>CA:TRUE (may limit path length)</dd></div>
-              <div><dt>Signature</dt><dd>signed by the root’s key ↓</dd></div>
+              <div><dt>Signature</dt><dd>signed by the root’s key</dd></div>
             </dl>
           </article>
 
@@ -379,12 +385,12 @@ const showSurvey = !SURVEY_URL.includes('REPLACE_WITH_SURVEY_ID');
               <div><dt>Subject</dt><dd>museum.example</dd></div>
               <div><dt>Issuer</dt><dd>Museum Example Intermediate CA</dd></div>
               <div><dt>Name (SAN)</dt><dd>DNS: museum.example</dd></div>
-              <div><dt>Validity *</dt><dd>notBefore → notAfter (today must lie between)</dd></div>
-              <div><dt>Signature</dt><dd>signed by the intermediate’s key ↓</dd></div>
+              <div><dt>Validity *</dt><dd>notBefore to notAfter (the current date must fall between them)</dd></div>
+              <div><dt>Signature</dt><dd>signed by the intermediate’s key</dd></div>
             </dl>
           </article>
         </div>
-        <p class="cert-note mono">* Names and dates are illustrative examples for this exhibition, not a real certificate. “↓” reads upward: each signature is made by the authority above it.</p>
+        <p class="cert-note mono">* Names and dates are examples made for this page. They are not from a real certificate. Each certificate listed here is signed by the authority above it.</p>
       </div>
     </div>
   </section>
@@ -394,19 +400,19 @@ const showSurvey = !SURVEY_URL.includes('REPLACE_WITH_SURVEY_ID');
     <div class="chapter-grid">
       <div class="reveal">
         <p class="kicker">04 — Transformation</p>
-        <h2 class="chapter-title" id="transformation-title">Readable, then <em>not</em>.</h2>
+        <h2 class="chapter-title" id="transformation-title">Records are encrypted and tamper-evident after the handshake</h2>
         <p class="lede">
-          After the handshake, records are protected with AEAD algorithms:
-          secret keys scramble the data <em>and</em> detect tampering, with a
-          fresh nonce for every record.
+          After the handshake, each record is protected with an AEAD
+          algorithm. AEAD encrypts the data and detects tampering. Each
+          record uses a fresh nonce.
         </p>
         <div class="disclaimer">
-          <p class="disclaimer-title mono">An artistic analogy — not real encryption</p>
+          <p class="disclaimer-title mono">This slider is an analogy, not encryption</p>
           <p>
-            This slider is a picture, not protection: it only makes text hard
-            to read. Real TLS 1.3 uses secret keys agreed in a handshake to
-            scramble data and detect tampering — sliding back alone cannot
-            undo that.
+            This slider only makes the text hard to read. It does not encrypt
+            anything. In TLS 1.3, secret keys are derived during the handshake
+            and used to encrypt records and detect tampering. Moving this
+            slider back cannot undo that protection.
           </p>
         </div>
         <p class="ref-line">RFC 8446 §1 · §5.2–5.3 (AEAD, per-record nonce) · §7.1 (traffic keys)</p>
@@ -424,17 +430,19 @@ const showSurvey = !SURVEY_URL.includes('REPLACE_WITH_SURVEY_ID');
           <input type="range" id="tr-slider" min="0" max="100" step="1" value="35" aria-label="Transformation amount, from readable to noise" />
           <span>Apparent noise</span>
         </label>
-        <p class="tr-state mono" id="tr-state" aria-live="polite">Fading — half-legible</p>
+        <p class="tr-state mono" id="tr-state" aria-live="polite">The text is partly readable.</p>
 
         <div class="body-copy tr-notes">
           <p>
-            In real TLS, there is no slider back. Without the correct traffic
-            key and nonce, scrambled records stay scrambled — and if even one
-            byte is altered en route, the AEAD check fails and the record is
-            rejected, not quietly unscrambled. <span class="mono">bad_record_mac (§6)</span>
+            Real TLS has no equivalent slider. Without the correct traffic key
+            and nonce, an encrypted record cannot be read. If even one byte is
+            changed in transit, the AEAD check fails and the record is
+            rejected. This is the <span class="mono">bad_record_mac</span> error (§6).
           </p>
           <p>
-            What the analogy cannot show: the observer still sees <em>how much</em> was sent, and <em>when</em> — back to Chapter One.
+            This analogy does not show one thing that TLS also does not hide:
+            an observer can still see <em>how much</em> was sent and <em>when</em> it was
+            sent. Chapter 1 covered this.
           </p>
         </div>
       </div>
@@ -445,19 +453,18 @@ const showSurvey = !SURVEY_URL.includes('REPLACE_WITH_SURVEY_ID');
   <section class="chapter exit" aria-labelledby="exit-title">
     <div class="exit-grid reveal">
       <div>
-        <p class="kicker">Exit — through the last room</p>
-        <h2 class="chapter-title" id="exit-title">Your sentence made the <em>whole journey</em>.</h2>
+        <p class="kicker">Exit</p>
+        <h2 class="chapter-title" id="exit-title">What happened to your sentence</h2>
         <p class="lede">
-          It was named in the open, sealed by a handshake, vouched for by a
-          chain of signatures, and carried as protected records — while its
-          size, timing and destination remained visible all along.
+          The server name is often sent in plaintext at the start. The handshake
+          derived secret keys and checked the server certificate chain. Your
+          sentence was then sent in AEAD-protected records. Its size, timing,
+          and destination remained visible throughout.
         </p>
       </div>
       <div class="exit-links">
         <p class="exit-message mono">“<span data-message>Meet me by the north door at noon.</span>”</p>
         <ul class="exit-nav mono">
-          <li><a href={`${base}check/`}>Knowledge check →</a></li>
-          <li><a href={`${base}journal/`}>Research journal →</a></li>
           <li><a href={`${base}references/`}>References →</a></li>
           {showSurvey && <li><a href={SURVEY_URL} target="_blank" rel="noopener">Visitor survey ↗</a></li>}
         </ul>

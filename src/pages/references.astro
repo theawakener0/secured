@@ -7,21 +7,22 @@ const base = import.meta.env.BASE_URL;
 
 <BaseLayout title="References" description="References for the Secured exhibition.">
   <section class="assign" aria-labelledby="references-title">
-    <p class="kicker">Assignment — references</p>
-    <h1 id="references-title">Checked, <em>not</em> invented.</h1>
+    <p class="kicker">Reference list</p>
+    <h1 id="references-title">Sources for the claims on this page</h1>
     <p class="assign-lede">
-      Every technical claim in the exhibition was verified against the
-      sources below before it was written. Section numbers point exactly
-      to where each claim lives.
+      Each technical claim on the main page was checked against the sources
+      below before it was written. Section numbers show where each claim
+      appears in the source.
     </p>
 
     <div class="assign-grid">
       <div class="assign-note">
         <p>
-          The exhibition’s copy follows these documents closely: TLS 1.3
-          for the protocol rooms, the X.509 profile for certificates.
-          Anything outside them (for example, encrypted Client Hello) is
-          flagged on the page as being outside RFC 8446.
+          The words on the main page follow these documents closely. TLS 1.3
+          (RFC 8446) is the source for the handshake and record protection.
+          RFC 5280 is the source for certificates. Anything outside these
+          documents, such as Encrypted Client Hello, is marked on the main
+          page as outside RFC 8446.
         </p>
         <p>
           <a style="color:var(--signal)" href={`${base}#handshake`}>← Back to the handshake figure</a>
@@ -116,7 +117,7 @@ const base = import.meta.env.BASE_URL;
         <h2 style="font-size:1.6rem; font-style:italic; font-weight:400; margin:2.4rem 0 0.4rem">Where each claim is used</h2>
         <table class="claim-table">
           <thead>
-            <tr><th>Room</th><th>Claim</th><th>Verified in</th></tr>
+            <tr><th>Section</th><th>Claim</th><th>Verified in</th></tr>
           </thead>
           <tbody>
             <tr><td>Channel</td><td>TLS does not hide length; timing/size analysis remains possible</td><td>RFC 8446 §1, §5.2, App. E.3</td></tr>
@@ -135,10 +136,8 @@ const base = import.meta.env.BASE_URL;
         <div class="panel" style="margin-top:2.4rem">
           <p class="panel-title">Still to add, by the author</p>
           <p>
-            Any further sources (museum/installation references, editorial
-            or design sources, survey tooling) will be added here by the
-            author after verification — they are intentionally not listed
-            yet rather than invented.
+            Further sources will be added here by the author after they have
+            been checked. Sources that have not been checked yet are not listed.
           </p>
         </div>
       </div>
