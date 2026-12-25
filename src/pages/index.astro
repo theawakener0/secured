@@ -3,7 +3,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { SURVEY_URL } from '../config';
 
 const base = import.meta.env.BASE_URL;
-// Hide survey links until the author replaces the placeholder URL in src/config.ts.
 const showSurvey = !SURVEY_URL.includes('REPLACE_WITH_SURVEY_ID');
 ---
 
@@ -11,16 +10,14 @@ const showSurvey = !SURVEY_URL.includes('REPLACE_WITH_SURVEY_ID');
   <!-- ======================= ENTRY ======================= -->
   <section class="hero" aria-labelledby="hero-title">
     <div class="hero-copy reveal">
-      <p class="kicker">An exhibition in four rooms</p>
       <h1 id="hero-title">Secured<span class="period">.</span></h1>
       <p class="hero-lede">
-        One message, one sculpture. Type a sentence, then follow it as it
-        crosses a network — through a channel, a handshake, an identity,
-        and a transformation.
+        One message. Type a sentence, then follow it as it
+        crosses the network through a channel, a handshake, and more.
       </p>
 
       <form class="msg-form" id="msg-form">
-        <label for="msg-input">Write one sentence. It will travel through this exhibition.</label>
+        <label for="msg-input">Write one sentence. It will travel through the network.</label>
         <div class="msg-row">
           <input
             id="msg-input"

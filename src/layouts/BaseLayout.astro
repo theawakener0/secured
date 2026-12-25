@@ -9,7 +9,6 @@ interface Props {
 
 const { title, description = 'Secured — an interactive exhibition about HTTPS and TLS. One message, followed through four chapters.' } = Astro.props;
 const base = import.meta.env.BASE_URL;
-// Hide survey links until the author replaces the placeholder URL in src/config.ts.
 const showSurvey = !SURVEY_URL.includes('REPLACE_WITH_SURVEY_ID');
 ---
 
@@ -37,11 +36,6 @@ const showSurvey = !SURVEY_URL.includes('REPLACE_WITH_SURVEY_ID');
     <header class="site-header">
       <a class="wordmark" href={base} aria-label="Secured — home">Secured</a>
       <nav class="site-nav" aria-label="Exhibition">
-        <a href={`${base}#channel`} data-hide-small>Channel</a>
-        <a href={`${base}#handshake`}>Handshake</a>
-        <a href={`${base}#identity`} data-hide-small>Identity</a>
-        <a href={`${base}#transformation`} data-hide-small>Transformation</a>
-        <a href={`${base}check/`} data-hide-small>Knowledge&nbsp;check</a>
         {showSurvey && <a class="survey-link" href={SURVEY_URL} target="_blank" rel="noopener">Survey ↗</a>}
       </nav>
     </header>
