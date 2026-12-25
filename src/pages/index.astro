@@ -1,15 +1,19 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { SURVEY_URL } from '../config';
+import { AUTHORS, SURVEY_URL } from '../config';
 
 const base = import.meta.env.BASE_URL;
 const showSurvey = !SURVEY_URL.includes('REPLACE_WITH_SURVEY_ID');
+const authorList =
+  AUTHORS.length > 1
+    ? `${AUTHORS.slice(0, -1).join(', ')} and ${AUTHORS[AUTHORS.length - 1]}`
+    : AUTHORS[0];
 ---
 
 <BaseLayout title="Secured">
   <!-- ======================= ENTRY ======================= -->
   <section class="hero" aria-labelledby="hero-title">
-    <div class="hero-copy reveal">
+    <div class="hero-copy">
       <h1 id="hero-title">Secured<span class="period">.</span></h1>
       <p class="hero-lede">
         Type one sentence, and follow it through Channel, Handshake,
@@ -29,10 +33,10 @@ const showSurvey = !SURVEY_URL.includes('REPLACE_WITH_SURVEY_ID');
           />
           <a class="begin-link" href="#channel">Begin&nbsp;↓</a>
         </div>
-        <p class="msg-hint mono">The sentence is stored only in this browser tab. It is not sent anywhere.</p>
+        <p class="msg-hint">The sentence is stored only in this browser tab. It is not sent anywhere.</p>
       </form>
 
-      <p class="sentence-now mono" aria-live="polite">
+      <p class="sentence-now" aria-live="polite">
         Your sentence: <span data-message>Meet me by the north door at noon.</span>
       </p>
     </div>
@@ -43,28 +47,22 @@ const showSurvey = !SURVEY_URL.includes('REPLACE_WITH_SURVEY_ID');
         <path d="M0 260 C 220 200, 360 320, 560 240 S 760 210, 800 240" fill="none" stroke="#851b32" stroke-width="1.2"/>
         <path d="M0 340 C 200 290, 340 390, 540 310 S 760 280, 800 310" fill="none" stroke="#55565e" stroke-width="1"/>
       </svg>
-      <canvas data-filaments data-density="30" data-speed="0.06" data-crimson-ratio="0.22"></canvas>
-      <p class="stage-caption mono">Figure 0. Move your pointer over the lines. Click to send a pulse through them.</p>
+      <canvas id="hero-lock"></canvas>
+      <p class="stage-caption">Particles gather into a padlock. Drag to turn it; click to gather or scatter it.</p>
     </div>
-    <p class="vertical-label hero-vertical" aria-hidden="true">HTTPS · TLS 1.3 · one message</p>
   </section>
 
   <!-- ======================= 01 CHANNEL ======================= -->
   <section class="chapter" id="channel" aria-labelledby="channel-title" data-mode="https">
-    <div class="chapter-grid">
-      <div class="reveal">
-        <p class="kicker">01 — Channel</p>
-        <h2 class="chapter-title" id="channel-title">What an observer can still see</h2>
-        <p class="lede">
+    <div class="chapter-grid channel-grid">
+      <div>
+        <h2 class="chapter-title" id="channel-title">Channel: what an observer can still see</h2>
+        <p class="lede" id="ch-mode-note">
           HTTP sends your sentence exactly as written. HTTPS sends the same
           sentence using TLS, so the words are not readable in transit. The
           destination, timing, and size of the message are still visible.
         </p>
         <div class="body-copy">
-          <p id="ch-mode-note">
-            With HTTPS, the sentence is sent using TLS and is not readable in
-            transit. Its destination, size, and timing are still visible.
-          </p>
           <p>
             An observer on the network can still see the destination IP
             address. Packets have to be addressed to reach their destination.
@@ -81,7 +79,7 @@ const showSurvey = !SURVEY_URL.includes('REPLACE_WITH_SURVEY_ID');
         </p>
       </div>
 
-      <div class="reveal">
+      <div>
         <div class="seg-toggle" role="group" aria-label="Choose HTTP or HTTPS">
           <button type="button" id="ch-http" aria-pressed="false">HTTP</button>
           <button type="button" id="ch-https" aria-pressed="true">HTTPS</button>
@@ -95,14 +93,14 @@ const showSurvey = !SURVEY_URL.includes('REPLACE_WITH_SURVEY_ID');
           <canvas id="channel-canvas" data-filaments data-density="22" data-speed="0.055" data-crimson-ratio="0.3"></canvas>
         </div>
 
-        <p class="packet-label mono" id="ch-packet-label">With HTTPS: payload protected by TLS record keys</p>
+        <p class="packet-label" id="ch-packet-label">With HTTPS: payload protected by TLS record keys</p>
         <pre class="packet mono" id="ch-packet" aria-live="polite">▮▮▮ ▮▮▮▮▮▮▮ ▮▮▮▮▮▮ ▮▮▮▮▮▮▮▮ ▮▮▮.
 (payload protected by TLS record keys)</pre>
 
         <div class="see-lists">
           <div id="ch-see-http">
             <h3 class="see-title">Over HTTP, an observer can read</h3>
-            <ul class="see-list mono">
+            <ul class="see-list">
               <li>your sentence, path, and headers</li>
               <li>anyone can alter it in transit</li>
               <li>destination, timing, and size</li>
@@ -110,7 +108,7 @@ const showSurvey = !SURVEY_URL.includes('REPLACE_WITH_SURVEY_ID');
           </div>
           <div id="ch-see-https" class="is-dimmed">
             <h3 class="see-title">Over HTTPS, an observer can still see</h3>
-            <ul class="see-list mono">
+            <ul class="see-list">
               <li>your sentence, path, and headers (protected by TLS)</li>
               <li>destination IP address</li>
               <li>timing and record sizes (TLS does not hide length)</li>
@@ -125,22 +123,20 @@ const showSurvey = !SURVEY_URL.includes('REPLACE_WITH_SURVEY_ID');
   <!-- ======================= 02 HANDSHAKE ======================= -->
   <section class="chapter handshake" id="handshake" aria-labelledby="handshake-title">
     <div class="chapter-grid hs-grid">
-      <div class="hs-panel reveal" id="hs-panel">
-        <p class="kicker">02 — Handshake</p>
-        <h2 class="chapter-title" id="handshake-title">How the client and server agree on keys</h2>
+      <div class="hs-panel" id="hs-panel">
+        <h2 class="chapter-title" id="handshake-title">Handshake: how the client and server agree on keys</h2>
 
-        <p class="hs-step-meta mono">
+        <p class="hs-step-meta">
           <span id="hs-step-index">00 / 08</span>
-          <span class="hs-meta-dot" aria-hidden="true">·</span>
           <span id="hs-step-name">Before the handshake</span>
         </p>
-        <p class="hs-direction mono" id="hs-direction">No message has been sent yet</p>
-        <p class="hs-encryption mono" id="hs-encryption" data-state="none">No encryption yet</p>
+        <p class="hs-direction" id="hs-direction">No message has been sent yet</p>
+        <p class="hs-encryption" id="hs-encryption" data-state="none">No encryption yet</p>
 
         <h3 class="hs-step-title" id="hs-step-title">The client and server have not connected yet.</h3>
         <p class="hs-step-body" id="hs-step-body"></p>
 
-        <p class="wire-heading mono">On the wire</p>
+        <p class="wire-heading">On the wire</p>
         <ul class="wire mono" id="hs-wire"></ul>
         <p class="ref-line"><span id="hs-rfc"></span> · full sequence: RFC 8446 §2, Fig. 1</p>
 
@@ -166,17 +162,17 @@ const showSurvey = !SURVEY_URL.includes('REPLACE_WITH_SURVEY_ID');
         <p class="hs-announce sr-only" id="hs-announce" role="status" aria-live="polite"></p>
       </div>
 
-      <div class="hs-stage-col reveal">
+      <div class="hs-stage-col">
         <!-- The two forms + travelling packet -->
         <div class="hs-stage-wrap">
           <div class="hs-forms">
             <div class="hs-form" id="hs-client-form">
-              <p class="hs-form-role mono">The initiator</p>
+              <p class="hs-form-role">The initiator</p>
               <p class="hs-form-name">Client</p>
               <p class="hs-form-detail mono">browser / app<br />holds the trust store</p>
             </div>
             <div class="hs-form hs-form-right" id="hs-server-form">
-              <p class="hs-form-role mono">The endpoint</p>
+              <p class="hs-form-role">The endpoint</p>
               <p class="hs-form-name">Server</p>
               <p class="hs-form-detail mono">museum.example<br />holds the private key</p>
             </div>
@@ -201,7 +197,7 @@ const showSurvey = !SURVEY_URL.includes('REPLACE_WITH_SURVEY_ID');
         </div>
 
         <!-- Protocol diagram -->
-        <p class="diagram-heading mono">Figure 1 — Message flow for the full TLS 1.3 handshake <span>(after RFC 8446 §2)</span></p>
+        <p class="diagram-heading">Figure 1. Message flow for the full TLS 1.3 handshake <span>(after RFC 8446 §2)</span></p>
         <svg class="hs-diagram" viewBox="0 0 800 540" role="img" aria-label="TLS 1.3 handshake sequence diagram: ClientHello, ServerHello, then encrypted EncryptedExtensions, Certificate, CertificateVerify and Finished from the server, then the client Finished, then application data.">
           <defs>
             <marker id="hs-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
@@ -275,24 +271,22 @@ const showSurvey = !SURVEY_URL.includes('REPLACE_WITH_SURVEY_ID');
             <text x="400" y="480" text-anchor="middle" class="hs-msg-note mono">* After the handshake — not a handshake message</text>
           </g>
 
-          <text x="260" y="522" text-anchor="middle" class="hs-lane-name mono">client</text>
-          <text x="590" y="522" text-anchor="middle" class="hs-lane-name mono">server</text>
         </svg>
 
         <div class="hs-footnotes body-copy">
           <p>
-            <span class="mono">*</span> SNI is shown as it behaves in classic TLS 1.3 deployments: often readable at
+            <em>*</em> SNI is shown as it behaves in classic TLS 1.3 deployments: often readable at
             the start. Encrypted Client Hello is a separate mechanism outside RFC 8446, so this page says
             “often”, not “always”.
           </p>
           <p>
-            <span class="mono">Deriving the secrets:</span> the two ephemeral key shares are combined and run through
+            <span class="footnote-lead">Deriving the secrets:</span> the two ephemeral key shares are combined and run through
             HKDF (RFC 8446 §7.1). This derives separate handshake and application traffic secrets for each direction.
             An observer who saw both shares cannot recompute them. This page does not cover optional features:
             pre-shared keys, 0-RTT early data, or HelloRetryRequest.
           </p>
           <p>
-            <span class="mono">Textbook comparison (§2-1):</span> the textbook uses a three-stage shorthand: the server
+            <span class="footnote-lead">Textbook comparison (§2-1):</span> the textbook uses a three-stage shorthand: the server
             sends its certificate, the browser sends a common key encrypted to the server’s public key, and then data
             flows. A note on page 34 says current TLS uses Diffie–Hellman key agreement instead. That agreement is the
             flow shown above. See <a href={`${base}references/`}>References</a> for page numbers.
@@ -304,10 +298,9 @@ const showSurvey = !SURVEY_URL.includes('REPLACE_WITH_SURVEY_ID');
 
   <!-- ======================= 03 IDENTITY ======================= -->
   <section class="chapter" id="identity" aria-labelledby="identity-title">
-    <div class="chapter-grid">
-      <div class="reveal">
-        <p class="kicker">03 — Identity</p>
-        <h2 class="chapter-title" id="identity-title">How the client verifies the server certificate</h2>
+    <div class="chapter-grid identity-grid">
+      <div class="identity-copy">
+        <h2 class="chapter-title" id="identity-title">Identity: how the client verifies the server certificate</h2>
         <p class="lede">
           A certificate contains a signed statement that a public key belongs
           to a name. A certificate authority signs the certificate with its
@@ -342,7 +335,7 @@ const showSurvey = !SURVEY_URL.includes('REPLACE_WITH_SURVEY_ID');
         </p>
       </div>
 
-      <div class="reveal">
+      <div class="identity-stage-col">
         <div class="controls id-controls" role="group" aria-label="Certificate layers">
           <button type="button" class="text-btn is-active" data-id-show="all" aria-pressed="true">All layers</button>
           <button type="button" class="text-btn" data-id-show="server" aria-pressed="false">Server</button>
@@ -360,7 +353,7 @@ const showSurvey = !SURVEY_URL.includes('REPLACE_WITH_SURVEY_ID');
           </svg>
 
           <article class="cert-layer cert-root" data-cert="root">
-            <p class="cert-kind mono">Root certificate — trust anchor</p>
+            <p class="cert-kind">Root certificate — trust anchor</p>
             <dl class="cert-fields mono">
               <div><dt>Subject</dt><dd>Museum Example Root CA</dd></div>
               <div><dt>Issuer</dt><dd>itself (self-signed)</dd></div>
@@ -370,7 +363,7 @@ const showSurvey = !SURVEY_URL.includes('REPLACE_WITH_SURVEY_ID');
           </article>
 
           <article class="cert-layer cert-intermediate" data-cert="intermediate">
-            <p class="cert-kind mono">Intermediate certificate</p>
+            <p class="cert-kind">Intermediate certificate</p>
             <dl class="cert-fields mono">
               <div><dt>Subject</dt><dd>Museum Example Intermediate CA</dd></div>
               <div><dt>Issuer</dt><dd>Museum Example Root CA</dd></div>
@@ -380,7 +373,7 @@ const showSurvey = !SURVEY_URL.includes('REPLACE_WITH_SURVEY_ID');
           </article>
 
           <article class="cert-layer cert-server" data-cert="server">
-            <p class="cert-kind mono">Server (leaf) certificate</p>
+            <p class="cert-kind">Server (leaf) certificate</p>
             <dl class="cert-fields mono">
               <div><dt>Subject</dt><dd>museum.example</dd></div>
               <div><dt>Issuer</dt><dd>Museum Example Intermediate CA</dd></div>
@@ -390,82 +383,87 @@ const showSurvey = !SURVEY_URL.includes('REPLACE_WITH_SURVEY_ID');
             </dl>
           </article>
         </div>
-        <p class="cert-note mono">* Names and dates are examples made for this page. They are not from a real certificate. Each certificate listed here is signed by the authority above it.</p>
+        <p class="cert-note">* Names and dates are examples made for this page. They are not from a real certificate. Each certificate listed here is signed by the authority above it.</p>
       </div>
     </div>
   </section>
 
   <!-- ======================= 04 TRANSFORMATION ======================= -->
   <section class="chapter" id="transformation" aria-labelledby="transformation-title">
-    <div class="chapter-grid">
-      <div class="reveal">
-        <p class="kicker">04 — Transformation</p>
-        <h2 class="chapter-title" id="transformation-title">Records are encrypted and tamper-evident after the handshake</h2>
-        <p class="lede">
-          After the handshake, each record is protected with an AEAD
-          algorithm. AEAD encrypts the data and detects tampering. Each
-          record uses a fresh nonce.
-        </p>
-        <div class="disclaimer">
-          <p class="disclaimer-title mono">This slider is an analogy, not encryption</p>
-          <p>
-            This slider only makes the text hard to read. It does not encrypt
-            anything. In TLS 1.3, secret keys are derived during the handshake
-            and used to encrypt records and detect tampering. Moving this
-            slider back cannot undo that protection.
-          </p>
-        </div>
-        <p class="ref-line">RFC 8446 §1 · §5.2–5.3 (AEAD, per-record nonce) · §7.1 (traffic keys)</p>
-      </div>
+    <div class="transformation-col">
+      <h2 class="chapter-title" id="transformation-title">Transformation: records are encrypted and tamper-evident after the handshake</h2>
+      <p class="lede">
+        After the handshake, each record is protected with an AEAD
+        algorithm. AEAD encrypts the data and detects tampering. Each
+        record uses a fresh nonce.
+      </p>
 
-      <div class="reveal">
+      <div class="tr-interactive">
         <div class="tr-stage stage">
           <canvas data-filaments data-density="16" data-speed="0.04" data-crimson-ratio="0.45" data-turbulence="0.4" aria-hidden="true"></canvas>
         </div>
         <p class="tr-display" id="tr-display" aria-live="polite">Meet me by the north door at noon.</p>
         <p class="tr-mono mono" id="tr-mono" aria-hidden="true"></p>
 
-        <label class="tr-slider-label mono" for="tr-slider">
+        <label class="tr-slider-label" for="tr-slider">
           <span>Readable</span>
           <input type="range" id="tr-slider" min="0" max="100" step="1" value="35" aria-label="Transformation amount, from readable to noise" />
           <span>Apparent noise</span>
         </label>
-        <p class="tr-state mono" id="tr-state" aria-live="polite">The text is partly readable.</p>
-
-        <div class="body-copy tr-notes">
-          <p>
-            Real TLS has no equivalent slider. Without the correct traffic key
-            and nonce, an encrypted record cannot be read. If even one byte is
-            changed in transit, the AEAD check fails and the record is
-            rejected. This is the <span class="mono">bad_record_mac</span> error (§6).
-          </p>
-          <p>
-            This analogy does not show one thing that TLS also does not hide:
-            an observer can still see <em>how much</em> was sent and <em>when</em> it was
-            sent. Chapter 1 covered this.
-          </p>
-        </div>
+        <p class="tr-state" id="tr-state" aria-live="polite">The text is partly readable.</p>
       </div>
+
+      <div class="analogy-note">
+        <p class="analogy-title">This slider is an analogy, not encryption</p>
+        <p>
+          It only makes the text hard to read. In TLS 1.3, secret keys are
+          derived during the handshake and used to encrypt records and detect
+          tampering. Moving the slider back cannot undo that protection.
+        </p>
+        <p>
+          Real TLS has no equivalent slider. Without the correct traffic key
+          and nonce, an encrypted record cannot be read. If even one byte is
+          changed in transit, the AEAD check fails and the record is rejected.
+          This is the <span class="mono">bad_record_mac</span> error (§6).
+        </p>
+        <p>
+          An observer can still see how much was sent and when; the Channel
+          section covers that.
+        </p>
+      </div>
+      <p class="ref-line">RFC 8446 §1 · §5.2–5.3 (AEAD, per-record nonce) · §7.1 (traffic keys)</p>
     </div>
   </section>
 
   <!-- ======================= EXIT ======================= -->
-  <section class="chapter exit" aria-labelledby="exit-title">
-    <div class="exit-grid reveal">
+  <section class="chapter exit" id="exit" aria-labelledby="exit-title">
+    <div class="exit-grid">
       <div>
-        <p class="kicker">Exit</p>
-        <h2 class="chapter-title" id="exit-title">What happened to your sentence</h2>
+        <h2 class="chapter-title" id="exit-title">Exit: what happened to your sentence</h2>
         <p class="lede">
           The server name is often sent in plaintext at the start. The handshake
           derived secret keys and checked the server certificate chain. Your
           sentence was then sent in AEAD-protected records. Its size, timing,
           and destination remained visible throughout.
         </p>
+        <div class="author-note">
+          <p>
+            We built Secured for our Programming and Artificial Intelligence
+            course (Egyptian Baccalaureate, 2nd Year, 2026/2027). Our textbook
+            describes HTTPS in three stages, and a note in the book adds that
+            current TLS uses Diffie–Hellman key agreement instead. So we built
+            the full TLS 1.3 handshake from RFC 8446 and kept the textbook
+            comparison on the page. Type a sentence and follow it: even when
+            the words are hidden, the destination, timing, and size remain
+            visible.
+          </p>
+          <p class="author-byline">{authorList}</p>
+        </div>
       </div>
       <div class="exit-links">
-        <p class="exit-message mono">“<span data-message>Meet me by the north door at noon.</span>”</p>
-        <ul class="exit-nav mono">
-          <li><a href={`${base}references/`}>References →</a></li>
+        <p class="exit-message">“<span data-message>Meet me by the north door at noon.</span>”</p>
+        <ul class="exit-nav">
+          <li><a href={`${base}references/`}>References</a></li>
           {showSurvey && <li><a href={SURVEY_URL} target="_blank" rel="noopener">Visitor survey ↗</a></li>}
         </ul>
       </div>
@@ -474,12 +472,14 @@ const showSurvey = !SURVEY_URL.includes('REPLACE_WITH_SURVEY_ID');
 
   <script>
     import { initFilamentFields } from '../lib/filaments';
+    import { initHeroLock } from '../lib/lock';
     import { bindMessageEchoes, getMessage, setMessage } from '../lib/message';
     import { initHandshake } from '../lib/handshake';
     import { initChannel } from '../lib/channel';
     import { initIdentity } from '../lib/identity';
     import { initTransformation } from '../lib/transformation';
 
+    initHeroLock();
     const fields = initFilamentFields();
     bindMessageEchoes();
     initHandshake();
@@ -509,7 +509,7 @@ const showSurvey = !SURVEY_URL.includes('REPLACE_WITH_SURVEY_ID');
     position: relative;
     min-height: 100svh;
     display: grid;
-    grid-template-columns: minmax(320px, 520px) 1fr;
+    grid-template-columns: minmax(320px, 500px) 1fr;
     gap: clamp(2rem, 5vw, 5rem);
     align-items: center;
     padding: 8.5rem clamp(1rem, 4vw, 3rem) 4rem;
@@ -517,28 +517,29 @@ const showSurvey = !SURVEY_URL.includes('REPLACE_WITH_SURVEY_ID');
     margin: 0 auto;
   }
   .hero h1 {
-    font-size: clamp(4.2rem, 10vw, 9rem);
-    line-height: 0.95;
+    font-size: clamp(3.9rem, 8.5vw, 7.8rem);
+    line-height: 0.98;
     letter-spacing: -0.02em;
     margin-bottom: 1.6rem;
   }
   .hero h1 .period { color: var(--signal); }
   .hero-lede { font-size: 1.35rem; color: #cfc9bd; max-width: 26ch; margin: 0 0 2.6rem; }
   .hero-stage { height: clamp(340px, 58vh, 560px); }
-  .hero-vertical {
-    position: absolute;
-    right: clamp(0.6rem, 2vw, 1.6rem);
-    top: 50%;
-    transform: translateY(-50%);
+  .hero-stage .poster { z-index: 0; }
+  .hero-stage canvas { position: relative; z-index: 1; cursor: grab; touch-action: pan-y; }
+  .hero-stage canvas:active { cursor: grabbing; }
+  .hero-stage .stage-caption { z-index: 2; }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-stage canvas { cursor: default; }
   }
   .stage-caption {
     position: absolute;
-    left: 0; top: calc(100% + 0.55rem);
-    font-size: 0.7rem; letter-spacing: 0.1em; color: var(--silver-dim); margin: 0;
+    left: 0; top: calc(100% + 0.6rem);
+    max-width: 46ch;
+    font-size: 0.85rem; line-height: 1.5; color: var(--silver); margin: 0;
   }
-  .hs-meta-dot { margin: 0 0.5em; color: var(--crimson-deep); }
   .hs-msg.is-active .hs-msg-arrow { marker-end: url(#hs-arrow-active); }
-  .msg-form label { display: block; font-size: 1.15rem; font-style: italic; margin-bottom: 0.7rem; }
+  .msg-form label { display: block; font-size: 1.05rem; color: var(--silver); margin-bottom: 0.7rem; }
   .msg-row { display: flex; align-items: baseline; gap: 1.4rem; border-bottom: 1px solid var(--silver-dim); padding-bottom: 0.5rem; }
   .msg-row input {
     flex: 1; min-width: 0;
@@ -550,26 +551,26 @@ const showSurvey = !SURVEY_URL.includes('REPLACE_WITH_SURVEY_ID');
   .msg-row input:focus { outline: none; }
   .msg-row:focus-within { border-bottom-color: var(--signal); }
   .begin-link {
-    font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase;
+    font-family: var(--serif); font-size: 1rem;
     color: var(--signal); white-space: nowrap;
   }
   .begin-link:hover { color: var(--ink); }
-  .msg-hint { font-size: 0.72rem; color: var(--silver-dim); margin-top: 0.7rem; }
-  .sentence-now { font-size: 0.8rem; color: var(--silver); margin-top: 2.2rem; letter-spacing: 0.03em; }
+  .msg-hint { font-size: 0.9rem; color: var(--silver-dim); margin-top: 0.7rem; }
+  .sentence-now { font-size: 0.9rem; color: var(--silver); margin-top: 2.2rem; }
   .sentence-now span { color: var(--ink); font-style: italic; font-family: var(--serif); font-size: 1rem; }
   @media (max-width: 900px) {
     .hero { grid-template-columns: 1fr; padding-top: 7rem; }
     .hero-stage { height: 300px; }
-    .hero-vertical { display: none; }
   }
 
   /* ----- channel ----- */
-  .channel-stage { height: 300px; margin-top: 1.4rem; }
-  .packet-label { font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--silver); margin: 1.2rem 0 0.5rem; }
+  .channel-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); }
+  @media (max-width: 900px) { .channel-grid { grid-template-columns: 1fr; } }
+  .channel-stage { height: 240px; margin-top: 1.4rem; }
+  .packet-label { font-size: 1rem; color: var(--silver); margin: 1.2rem 0 0.5rem; }
   .packet {
     background: var(--bg-2);
     border: 1px solid var(--rule);
-    border-left: 2px solid var(--crimson-deep);
     padding: 1.1rem 1.3rem;
     font-size: 0.9rem; line-height: 1.6;
     white-space: pre-wrap; word-break: break-word;
@@ -578,43 +579,44 @@ const showSurvey = !SURVEY_URL.includes('REPLACE_WITH_SURVEY_ID');
   }
   .see-lists { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
   .see-lists > div { transition: opacity 0.5s ease; }
-  .see-lists .is-dimmed { opacity: 0.32; }
-  .see-title { font-size: 1.25rem; font-style: italic; margin-bottom: 0.8rem; }
-  .see-list { list-style: none; margin: 0; padding: 0; font-size: 0.82rem; color: var(--silver); }
+  .see-lists .is-dimmed { opacity: 0.35; }
+  .see-title { font-size: 1.1rem; color: var(--ink); margin-bottom: 0.8rem; }
+  .see-list { list-style: none; margin: 0; padding: 0; font-size: 0.95rem; line-height: 1.5; color: var(--silver); }
   .see-list li { padding: 0.45rem 0; border-top: 1px solid var(--rule); }
   @media (max-width: 640px) { .see-lists { grid-template-columns: 1fr; } }
 
   /* ----- handshake ----- */
-  .hs-grid { grid-template-columns: minmax(300px, 420px) 1fr; }
+  .hs-grid { grid-template-columns: minmax(280px, 360px) minmax(0, 1fr); }
   @media (max-width: 900px) { .hs-grid { grid-template-columns: 1fr; } }
-  .hs-panel { position: sticky; top: 6.5rem; }
-  @media (max-width: 900px) { .hs-panel { position: static; } }
-  .hs-panel-in { animation: hsIn 0.55s var(--ease); }
-  @keyframes hsIn { from { opacity: 0.25; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-  .hs-step-meta { font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--silver); margin: 0 0 0.4rem; }
-  .hs-direction { font-size: 0.8rem; color: var(--ink); margin: 0 0 0.6rem; letter-spacing: 0.04em; }
+  @media (min-width: 901px) and (min-height: 1150px) {
+    .hs-panel { position: sticky; top: 6.5rem; }
+  }
+  .hs-panel .chapter-title { font-size: clamp(2rem, 2.8vw, 2.8rem); margin-bottom: 1.2rem; }
+  .hs-step-meta { display: flex; gap: 0.8rem; align-items: baseline; font-size: 0.9rem; color: var(--silver); margin: 0 0 0.4rem; }
+  #hs-step-index { font-family: var(--mono); font-size: 0.8rem; }
+  .hs-direction { font-size: 0.95rem; color: var(--ink); margin: 0 0 0.6rem; }
   .hs-encryption {
     display: inline-block;
-    font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase;
+    font-family: var(--mono);
+    font-size: 0.78rem;
     border: 1px solid var(--silver-dim); color: var(--silver);
-    padding: 0.35rem 0.7rem; margin: 0 0 1.4rem;
+    padding: 0.3rem 0.65rem; margin: 0 0 1.4rem;
     transition: color 0.4s ease, border-color 0.4s ease;
   }
   .hs-encryption[data-state='handshake-encrypted'],
   .hs-encryption[data-state='application-encrypted'] { border-color: var(--crimson-deep); color: var(--signal); }
   .hs-step-title { font-size: clamp(1.9rem, 3vw, 2.7rem); line-height: 1.08; margin-bottom: 1rem; }
   .hs-step-body { color: #cfc9bd; font-size: 1.08rem; margin: 0 0 1.6rem; }
-  .wire-heading { font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--silver-dim); margin: 0 0 0.5rem; }
-  .wire { list-style: none; margin: 0 0 1rem; padding: 0; font-size: 0.82rem; color: var(--silver); }
-  .wire li { padding: 0.4rem 0 0.4rem 1.1rem; border-top: 1px solid var(--rule); position: relative; }
-  .wire li::before { content: '—'; position: absolute; left: 0; color: var(--crimson-deep); }
+  .wire-heading { font-size: 0.95rem; color: var(--silver); margin: 0 0 0.5rem; }
+  .wire { list-style: none; margin: 0 0 1rem; padding: 0; font-size: 0.84rem; color: var(--silver); }
+  .wire li { padding: 0.4rem 0; border-top: 1px solid var(--rule); }
   .hs-controls { margin-top: 1.8rem; }
   .scrub-label { display: inline-flex; align-items: center; gap: 0.7rem; color: var(--silver); }
   .scrub-label input { width: 130px; }
   .hs-step-buttons { display: flex; flex-wrap: wrap; gap: 0.35rem 1rem; margin-top: 1.2rem; }
   .hs-step-buttons button {
     appearance: none; background: none; border: 0; cursor: pointer;
-    font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.06em;
+    font-family: var(--mono); font-size: 0.74rem;
     color: var(--silver-dim); padding: 0.3rem 0.1rem;
     border-bottom: 1px solid transparent;
     transition: color 0.25s ease;
@@ -628,37 +630,37 @@ const showSurvey = !SURVEY_URL.includes('REPLACE_WITH_SURVEY_ID');
   .hs-form-right { text-align: right; }
   .hs-form.is-sending { border-top-color: var(--signal); }
   .hs-form.is-receiving { border-top-color: var(--silver); }
-  .hs-form-role { font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--silver-dim); margin: 0 0 0.3rem; }
-  .hs-form-name { font-size: clamp(2rem, 4.5vw, 3.4rem); font-style: italic; line-height: 1; margin: 0 0 0.5rem; transition: color 0.5s ease; }
+  .hs-form-role { font-size: 0.9rem; color: var(--silver); margin: 0 0 0.3rem; }
+  .hs-form-name { font-size: clamp(1.8rem, 3.5vw, 2.7rem); line-height: 1.05; margin: 0 0 0.5rem; transition: color 0.5s ease; }
   .hs-form.is-sending .hs-form-name { color: var(--signal); }
-  .hs-form-detail { font-size: 0.74rem; color: var(--silver); margin: 0; line-height: 1.7; }
+  .hs-form-detail { font-size: 0.78rem; color: var(--silver); margin: 0; line-height: 1.7; }
 
   .hs-packet-svg { width: 100%; height: auto; display: block; }
-  .hs-packet-label { font-family: var(--mono); font-size: 15px; letter-spacing: 0.12em; fill: var(--silver); text-transform: uppercase; }
+  .hs-packet-label { font-family: var(--mono); font-size: 15px; letter-spacing: 0.02em; fill: var(--silver); }
   .hs-packet-core { fill: var(--ink); }
   .hs-packet-halo { fill: none; stroke: var(--silver); stroke-width: 1; opacity: 0.5; }
   #hs-packet.is-encrypted .hs-packet-core { fill: var(--signal); }
   #hs-packet.is-encrypted .hs-packet-halo { stroke: var(--signal); opacity: 0.8; }
   #hs-packet-2 .hs-packet-core { fill: var(--signal); }
   #hs-packet-2 .hs-packet-halo { stroke: var(--signal); }
-  .hs-packet-foot { font-size: 13px; fill: var(--silver-dim); letter-spacing: 0.08em; }
+  .hs-packet-foot { font-size: 13px; fill: var(--silver-dim); letter-spacing: 0.02em; }
 
-  .diagram-heading { font-size: 0.8rem; letter-spacing: 0.08em; color: var(--ink); margin: 0 0 1rem; }
+  .diagram-heading { font-size: 1rem; color: var(--ink); margin: 0 0 1rem; }
   .diagram-heading span { color: var(--silver-dim); }
   .hs-diagram { width: 100%; height: auto; display: block; }
-  .hs-lane-name { font-size: 20px; font-style: italic; fill: var(--ink); font-family: var(--serif); }
+  .hs-lane-name { font-size: 20px; fill: var(--ink); font-family: var(--serif); }
   .hs-lane-line { stroke: var(--rule); stroke-width: 1.4; }
   .hs-phase-line { stroke: var(--silver-dim); stroke-width: 1; }
-  .hs-phase-text { font-size: 10.5px; letter-spacing: 0.07em; fill: var(--silver-dim); text-transform: uppercase; }
+  .hs-phase-text { font-size: 11px; letter-spacing: 0.01em; fill: var(--silver); }
   .hs-phase.is-active .hs-phase-line { stroke: var(--signal); }
   .hs-phase.is-active .hs-phase-text { fill: var(--signal); }
-  .hs-msg { opacity: 0.38; transition: opacity 0.45s ease; }
-  .hs-msg.is-done { opacity: 0.8; }
+  .hs-msg { opacity: 0.5; transition: opacity 0.45s ease; }
+  .hs-msg.is-done { opacity: 0.85; }
   .hs-msg.is-active { opacity: 1; }
   .hs-msg-name { font-size: 15px; fill: var(--silver); }
   .hs-msg.is-active .hs-msg-name { fill: var(--ink); }
-  .hs-msg-note { font-size: 12.5px; fill: var(--silver-dim); }
-  .hs-msg.is-active .hs-msg-note { fill: var(--silver); }
+  .hs-msg-note { font-size: 12.5px; fill: var(--silver); }
+  .hs-msg.is-active .hs-msg-note { fill: var(--ink); }
   .hs-msg-arrow { stroke-width: 1.6; }
   .hs-plain { stroke: var(--silver); }
   .hs-encrypted { stroke: var(--crimson-deep); }
@@ -668,7 +670,8 @@ const showSurvey = !SURVEY_URL.includes('REPLACE_WITH_SURVEY_ID');
   .hs-arrowhead { fill: var(--silver); }
   .hs-arrowhead-active { fill: var(--signal); }
   .hs-footnotes { margin-top: 1.6rem; font-size: 0.95rem; }
-  .hs-footnotes .mono { color: var(--signal); }
+  .footnote-lead { font-weight: 500; color: var(--ink); }
+  .hs-footnotes em { color: var(--silver); }
   @media (max-width: 640px) {
     .hs-msg-note { display: none; }
     .hs-phase-text { font-size: 12px; }
@@ -676,50 +679,48 @@ const showSurvey = !SURVEY_URL.includes('REPLACE_WITH_SURVEY_ID');
   }
 
   /* ----- identity ----- */
+  .identity-grid { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; max-width: 1120px; }
+  .identity-copy { max-width: 68ch; }
+  .identity-stage-col { width: min(100%, 920px); margin-left: auto; }
   .id-controls { margin-bottom: 1.6rem; }
   .id-controls input[type='range'] { width: 120px; }
   .cert-stage { position: relative; height: 780px; overflow: clip; margin-top: 0.5rem; }
-  @media (max-width: 640px) { .cert-stage { height: 880px; } }
+  @media (max-width: 640px) { .cert-stage { height: 1120px; } }
   .cert-links { position: absolute; inset: 0; width: 100%; height: 100%; }
   .cert-link-path { transition: opacity 0.3s ease; }
   .cert-layer {
     position: absolute;
     width: min(500px, 86%);
-    background: rgba(20, 21, 27, 0.97);
+    background: var(--bg-2);
     border: 1px solid var(--silver-dim);
     padding: 1.15rem 1.3rem 0.9rem;
     transition: opacity 0.45s ease, transform 0.18s linear;
     will-change: transform;
   }
-  .cert-server { left: 0%; bottom: 2%; z-index: 10; border-left: 3px solid var(--signal); }
+  .cert-server { left: 0%; bottom: 2%; z-index: 10; }
   .cert-intermediate { left: 9%; top: 37%; z-index: 9; }
   .cert-root { left: 17%; top: 10%; z-index: 8; }
   @media (max-width: 640px) {
-    .cert-layer { width: 90%; }
-    .cert-server { left: 0; bottom: 1%; }
-    .cert-intermediate { left: 4%; top: 39%; }
-    .cert-root { left: 8%; top: 11%; }
+    .cert-layer { width: 92%; }
+    .cert-root { left: 4%; top: 2%; }
+    .cert-intermediate { left: 0; top: 36%; }
+    .cert-server { left: 0; bottom: 2%; }
   }
-  .cert-layer.is-dimmed { opacity: 0.25; }
+  .cert-layer.is-dimmed { opacity: 0.3; }
   .cert-layer.is-focused { border-color: var(--signal); }
-  .cert-kind { font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--signal); margin: 0 0 0.8rem; }
+  .cert-kind { font-size: 0.95rem; color: var(--ink); margin: 0 0 0.8rem; }
   .cert-fields { margin: 0; font-size: 0.8rem; }
   .cert-fields div { display: flex; gap: 1.2rem; padding: 0.42rem 0; border-top: 1px solid var(--rule); }
-  .cert-fields dt { flex: 0 0 7.5rem; color: var(--silver-dim); letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.68rem; padding-top: 0.18rem; }
+  .cert-fields dt { flex: 0 0 7.5rem; color: var(--silver); font-size: 0.74rem; padding-top: 0.1rem; }
   .cert-fields dd { margin: 0; color: var(--ink); }
-  .cert-note { font-size: 0.74rem; color: var(--silver-dim); margin-top: 1rem; line-height: 1.7; }
+  .cert-note { font-size: 0.9rem; color: var(--silver); margin-top: 1rem; line-height: 1.7; max-width: 68ch; }
 
   /* ----- transformation ----- */
-  .disclaimer {
-    border-left: 3px solid var(--crimson-deep);
-    padding: 0.4rem 0 0.4rem 1.2rem;
-    margin-top: 2rem;
-  }
-  .disclaimer-title { font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--signal); margin: 0 0 0.6rem; }
-  .disclaimer p:last-child { color: #cfc9bd; margin: 0; font-size: 1.05rem; }
-  .tr-stage { height: 150px; margin-bottom: 0.6rem; opacity: 0.85; }
+  .transformation-col { max-width: 860px; margin: 0 auto; }
+  .tr-interactive { margin: 2rem 0 2.4rem; }
+  .tr-stage { height: 130px; margin-bottom: 0.6rem; opacity: 0.85; }
   .tr-display {
-    font-size: clamp(2rem, 4.2vw, 3.3rem);
+    font-size: clamp(1.9rem, 4vw, 3.1rem);
     line-height: 1.18;
     margin: 0 0 1.2rem;
     min-height: 3.6em;
@@ -727,24 +728,45 @@ const showSurvey = !SURVEY_URL.includes('REPLACE_WITH_SURVEY_ID');
     transition: color 0.3s ease;
   }
   .tr-mono {
-    font-size: 0.72rem; color: var(--silver-dim);
+    font-size: 0.74rem; color: var(--silver-dim);
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     border-top: 1px solid var(--rule); padding-top: 0.7rem; margin: 0 0 1.8rem;
   }
-  .tr-slider-label { display: flex; align-items: center; gap: 1.2rem; font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--silver); }
+  .tr-slider-label { display: flex; align-items: center; gap: 1.2rem; font-size: 0.95rem; color: var(--silver); }
   .tr-slider-label input { flex: 1; }
-  .tr-state { font-size: 0.8rem; color: var(--signal); margin: 0.9rem 0 2rem; letter-spacing: 0.06em; }
-  .tr-notes p { margin-bottom: 1rem; }
+  .tr-state { font-size: 0.95rem; color: var(--silver); margin: 0.9rem 0 0; }
+  .analogy-note {
+    border-top: 1px solid var(--rule);
+    padding-top: 1.4rem;
+    margin-top: 2.4rem;
+    max-width: 68ch;
+  }
+  .analogy-title { font-size: 1.05rem; font-weight: 500; color: var(--ink); margin: 0 0 0.8rem; }
+  .analogy-note p { color: var(--silver); font-size: 1.02rem; margin: 0 0 1rem; }
+  .analogy-note p:last-child { margin-bottom: 0; }
 
   /* ----- exit ----- */
   .exit-grid {
-    display: grid; grid-template-columns: 1fr minmax(280px, 420px); gap: clamp(2rem, 5vw, 5rem);
-    max-width: 1560px; margin: 0 auto; align-items: start;
+    display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.2rem;
+    max-width: 1000px; margin: 0 auto;
   }
-  @media (max-width: 900px) { .exit-grid { grid-template-columns: 1fr; } }
-  .exit-message { font-size: 1.05rem; color: var(--ink); margin: 0 0 1.8rem; line-height: 1.8; }
-  .exit-nav { list-style: none; margin: 0; padding: 0; font-size: 0.85rem; }
-  .exit-nav li { border-top: 1px solid var(--rule); }
-  .exit-nav a { display: block; padding: 0.9rem 0; color: var(--silver); }
-  .exit-nav a:hover { color: var(--signal); }
+  .exit-grid .chapter-title { font-size: clamp(2.2rem, 4vw, 3.4rem); }
+  .author-note {
+    margin-top: 2rem;
+    padding-top: 1.4rem;
+    border-top: 1px solid var(--rule);
+    max-width: 68ch;
+  }
+  .author-note p { color: #cfc9bd; font-size: 1.04rem; line-height: 1.65; margin: 0 0 1rem; }
+  .author-note .author-byline { color: var(--silver); font-size: 0.95rem; }
+  .exit-links {
+    display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+    gap: 1.2rem 2.5rem;
+    border-top: 1px solid var(--rule);
+    padding-top: 1.4rem;
+  }
+  .exit-message { font-size: 1.05rem; color: var(--ink); margin: 0; line-height: 1.8; font-style: italic; }
+  .exit-nav { display: flex; flex-wrap: wrap; gap: 0.4rem 1.8rem; list-style: none; margin: 0; padding: 0; font-size: 1rem; }
+  .exit-nav a { display: inline-block; padding: 0.3rem 0; color: var(--silver); border-bottom: 1px solid var(--rule); }
+  .exit-nav a:hover { color: var(--ink); border-bottom-color: var(--silver); }
 </style>

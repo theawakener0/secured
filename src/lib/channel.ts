@@ -43,7 +43,7 @@ export function initChannel(fields: Map<HTMLCanvasElement, FilamentField>) {
     seeHttps?.classList.toggle('is-dimmed', !isHttps);
     if (noteEl) {
       noteEl.textContent = isHttps
-        ? 'With HTTPS, the sentence is sent using TLS and is not readable in transit. Its destination, size, and timing are still visible.'
+        ? 'HTTP sends your sentence exactly as written. HTTPS sends the same sentence using TLS, so the words are not readable in transit. The destination, timing, and size of the message are still visible.'
         : 'With HTTP, the sentence is sent exactly as written. Anyone on the network path can read it, copy it, or change it.';
     }
     field?.setOptions(

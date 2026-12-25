@@ -1,14 +1,18 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import '../styles/assignment.css';
+import { AUTHORS, COURSE, PROGRAMME, YEAR } from '../config';
 
 const base = import.meta.env.BASE_URL;
+const authorList =
+  AUTHORS.length > 1
+    ? `${AUTHORS.slice(0, -1).join(', ')} and ${AUTHORS[AUTHORS.length - 1]}`
+    : AUTHORS[0];
 ---
 
 <BaseLayout title="References" description="References for the Secured exhibition.">
   <section class="assign" aria-labelledby="references-title">
-    <p class="kicker">Reference list</p>
-    <h1 id="references-title">Sources for the claims on this page</h1>
+    <h1 id="references-title">Sources for the claims on the main page</h1>
     <p class="assign-lede">
       Each technical claim on the main page was checked against the sources
       below before it was written. Section numbers show where each claim
@@ -25,7 +29,7 @@ const base = import.meta.env.BASE_URL;
           page as outside RFC 8446.
         </p>
         <p>
-          <a style="color:var(--signal)" href={`${base}#handshake`}>← Back to the handshake figure</a>
+          <a href={`${base}#handshake`}>Back to the handshake figure</a>
         </p>
       </div>
 
@@ -133,11 +137,12 @@ const base = import.meta.env.BASE_URL;
           </tbody>
         </table>
 
-        <div class="panel" style="margin-top:2.4rem">
-          <p class="panel-title">Still to add, by the author</p>
+        <div class="colophon">
           <p>
-            Further sources will be added here by the author after they have
-            been checked. Sources that have not been checked yet are not listed.
+            Secured was made by {authorList} for the {COURSE} course,
+            {PROGRAMME}, {YEAR}. We checked the technical claims on the main page
+            against RFC 8446 and RFC 5280; the table above lists the source for
+            each claim.
           </p>
         </div>
       </div>

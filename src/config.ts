@@ -10,3 +10,7 @@ export const AUTHORS = [
   'Abdelrahman Mohamed Ismail Nabil',
   'Mustafa Mohmoud Saeed',
 ];
+
+export const COURSE = 'Programming and Artificial Intelligence';
+export const PROGRAMME = 'Egyptian Baccalaureate, 2nd Year';
+export const YEAR = '2026/2027';

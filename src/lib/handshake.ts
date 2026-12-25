@@ -235,14 +235,6 @@ export function initHandshake() {
     }
     if (rfcEl) rfcEl.textContent = s.rfc;
 
-    // restart editorial fade
-    const panel = $('#hs-panel');
-    if (panel && !reduced) {
-      panel.classList.remove('hs-panel-in');
-      void panel.offsetWidth;
-      panel.classList.add('hs-panel-in');
-    }
-
     // forms: highlight sender (and receiver for the epilogue)
     clientForm?.classList.toggle('is-sending', s.direction === 'c2s' || s.direction === 'both');
     clientForm?.classList.toggle('is-receiving', s.direction === 's2c' || s.direction === 'both');

@@ -21,22 +21,24 @@
 .assign-note { color: var(--silver); }
 .assign-note p { margin: 0 0 1rem; }
 
-.panel {
-  border: 1px solid var(--rule);
-  border-top: 2px solid var(--crimson-deep);
-  background: var(--bg-2);
-  padding: 1.6rem;
-}
-.panel-title { font-size: 1.5rem; font-style: italic; margin: 0 0 0.8rem; }
-.panel p { color: var(--silver); }
 
 .ref-item { border-top: 1px solid var(--rule); padding: 1.3rem 0; }
 .ref-item:first-of-type { border-top: 0; }
 .ref-citation { font-size: 1.12rem; line-height: 1.5; margin: 0 0 0.4rem; }
-.ref-used { font-family: var(--mono); font-size: 0.76rem; color: var(--silver); line-height: 1.8; }
-.ref-used a { color: var(--signal); }
+.ref-used { font-family: var(--mono); font-size: 0.78rem; color: var(--silver); line-height: 1.8; }
+.ref-used a { color: var(--ink); border-bottom: 1px solid var(--rule); }
+.ref-used a:hover { color: var(--signal); border-bottom-color: var(--signal); }
 .claim-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; margin-top: 1rem; }
 .claim-table th, .claim-table td { text-align: left; padding: 0.7rem 0.6rem; border-top: 1px solid var(--rule); vertical-align: top; }
-.claim-table th { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--silver); }
+.claim-table th { font-size: 0.85rem; color: var(--silver); font-weight: 400; }
 .claim-table td { color: #cfc9bd; }
-.claim-table td:first-child { font-family: var(--mono); font-size: 0.78rem; color: var(--ink); white-space: nowrap; }
+.claim-table td:first-child { color: var(--ink); white-space: nowrap; }
+
+.colophon {
+  margin-top: 2.4rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--rule);
+  max-width: 70ch;
+  color: var(--silver);
+}
+.colophon p { margin: 0; }
